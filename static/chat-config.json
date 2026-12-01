@@ -1,0 +1,22 @@
+{
+  "business": "Thornbury Roofing Co.",
+  "greeting": "Hi! Ask about free inspections, estimates, storm damage, gutters or our hours.",
+  "fallback": "I'm not sure about that one. Call the office at (316) 555-0176 and we'll sort it out.",
+  "leadAsk": "Happy to set that up. What's your name and the best phone number or email to reach you?",
+  "leadThanks": "Thanks{name}! On the live site, your details would go to the office by email and a project lead would call you to schedule the inspection.",
+  "answers": [
+    {"priority": true, "k": ["leak now", "leaking now", "water coming", "ceiling caving", "tarp", "emergency"], "a": "For an active leak, call the storm line at (316) 555-0176. It's answered 24/7, and we do emergency tarping. If water is near wiring or lights, keep clear and turn off that circuit."},
+    {"k": ["hour", "open", "close", "saturday", "sunday", "weekend", "when"], "a": "The office is open Mon to Fri 7 AM to 6 PM and Sat 8 AM to noon, closed Sunday. The storm line at (316) 555-0176 is answered 24/7."},
+    {"k": ["price", "cost", "how much", "expensive", "per square"], "a": "Every roof is different, so we don't quote prices in chat. Inspections are free and written estimates are itemized and good for 60 days. Want us to schedule one?"},
+    {"k": ["hail", "storm", "wind", "insurance", "claim", "adjuster"], "a": "We do hail and wind inspections with dated photos, emergency tarping, and we'll meet your adjuster on the roof. See the What to do after a storm page for next steps."},
+    {"k": ["inspect", "free", "look at"], "a": "Inspections are free. You get photos of everything we find and an honest read on how many years the roof has left. Want to schedule one?"},
+    {"k": ["replace", "new roof", "shingle", "metal", "tear off", "tear-off", "how long"], "a": "Full replacements go down to the deck with new underlayment and ice and water shield. Most houses are done in one day, weather permitting. We install asphalt shingle, metal and low-slope roofs."},
+    {"k": ["repair", "leak", "flashing", "missing", "chimney"], "a": "We find the source of a leak first, then quote the fix: missing shingles, flashing around chimneys and vents, and leaks that only show up in hard rain."},
+    {"k": ["gutter", "downspout", "guard"], "a": "We form seamless aluminum gutters on site, with oversized downspouts, guards and repairs, color-matched to your trim."},
+    {"k": ["warranty", "guarantee", "insured", "license", "subcontract"], "a": "We're family-owned since 1998, state-registered and fully insured, with a 10-year written workmanship warranty. Our own employees do the work, not subcontractors."},
+    {"k": ["area", "where", "serve", "town", "miles", "address", "location"], "a": "We work within about 40 miles of Holloway Bend, Kansas. The office is at 1410 Elevator Road."},
+    {"k": ["financ", "payment", "pay"], "a": "I don't have payment or financing details. Your project lead can go over that with your estimate, or call (316) 555-0176."},
+    {"k": ["phone", "call", "contact", "email"], "a": "Call (316) 555-0176 or email office@thornbury-roofing.example."},
+    {"k": ["hi", "hello", "hey"], "a": "Hi! Need an inspection, a repair, or help after a storm?"}
+  ]
+}
