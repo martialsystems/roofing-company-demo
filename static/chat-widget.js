@@ -339,6 +339,19 @@
     var m = new RegExp('(^|[^a-z0-9])(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')' + (k.length < 4 ? 's?($|[^a-z0-9])' : '')).exec(low);
     return m ? { at: m.index + m[1].length, len: k.length } : null;
   }
+  // Quote the visitor's words only when the question is a plain "do you have X / how much is X"
+  // and X is a short, clean noun phrase we know nothing about. Otherwise say it generically.
+  var FRAME = /^(?:(?:hi|hey|hello)[,!]?\s+)?(?:do you (?:guys )?(?:have|sell|make|carry|offer|stock)|how much (?:is|are|for|does|do)|what(?:'s| is| are) the price (?:of|for)|price (?:of|for)|can i (?:get|order|buy)|is there|are there|got|any)\s+(?:an?|the|some|any|your)?\s*/;
+  function cleanThing(low, known) {
+    var q = low.replace(/[?.!]+\s*$/, '').trim();
+    var m = FRAME.exec(q);
+    if (!m) return '';
+    var t = q.slice(m[0].length).replace(/\s+(?:cost|costs|here|too|today|please)$/, '').trim();
+    var words = t.split(/\s+/);
+    if (!t || words.length > 2 || !/^[a-z][a-z' -]*$/.test(t)) return '';
+    if (words.some(function (wd) { return wd.length < 3 || STOP.indexOf(wd) !== -1 || (cfg.stop || []).indexOf(wd) !== -1 || known.some(function (k) { return k.indexOf(wd) !== -1 || wd.indexOf(k) === 0; }); })) return '';
+    return t;
+  }
   function demoReply(text) {
     var low = text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u00e9/g, 'e');
     var done = function (t, c) { return new Promise(function (res) { setTimeout(function () { res({ text: t, contact: !!c }); }, 450); }); };
@@ -378,7 +391,9 @@
     });
     if (INTENT.test(text) && score < 2) return done(cfg.leadAsk || 'Happy to help with that. Leave your name and a phone number or email below.', true);
     if (ASK.test(low) && !specific && rest.length) {
-      return done((cfg.noItem || 'I don\'t see "{thing}" on this site, so I can\'t answer that. Leave your details below and someone will get back to you.').replace('{thing}', rest.slice(0, 3).join(' ')), true);
+      var thing = cleanThing(low, known);
+      return done(thing ? (cfg.noItem || 'I don\'t see "{thing}" on this site. Leave your details below and the team can answer it.').replace('{thing}', thing)
+        : (cfg.noItemGeneric || 'I don\'t see that on this site, but the team can answer it. Leave your details below.'), true);
     }
     if (best) return done(best.a, best.contact);
     return done(cfg.fallback || 'I\'m not sure about that one. Leave your details below and someone will get back to you.', true);
