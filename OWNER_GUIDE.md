@@ -1,8 +1,8 @@
 # Editing your website
 
-For the owner of Thornbury Roofing Co. Last updated 2026-11-30.
+Last updated 2026-11-30.
 
-You change the words and photos on your website from a web page, on your phone or computer. There is no code to touch. After you press **Save**, the live site updates on its own in about two minutes.
+You change the words and photos on your website from a web page, on your phone or computer. There is no code to touch. After you press **Save**, your site updates on its own in about two minutes.
 
 ## 1. Sign in
 
@@ -10,7 +10,7 @@ You change the words and photos on your website from a web page, on your phone o
 2. Sign in with the same email address the invitation went to. Choose **Continue with email** and type the code it emails you, or choose **Sign in with Google** if that address is a Gmail account.
 3. Bookmark **app.pagescms.org**. Next time, open it and pick your website from the list.
 
-You don't need a GitHub account or a password.
+You don't need a password or any other account.
 
 ## 2. Change your business hours
 
@@ -19,20 +19,20 @@ You don't need a GitHub account or a password.
 3. Change the **Hours** box, for example from `8:00 AM – noon` to `8:00 AM – 1:00 PM`. Type `Closed` for a day you're closed. You can add a line or remove one with the buttons on the list.
 4. Tap **Save**.
 
-The hours change everywhere they appear: the footer of every page and the estimate page. The phone number, email and address on the same screen work the same way.
+The new hours show everywhere they appear on your site. The phone number, email and address on the same screen work the same way.
 
 ## 3. Swap a photo
 
-1. Tap **Home page** and open the section with the photo, such as **Services**, then the service.
-2. Tap the photo box and upload a picture from your phone or computer, or pick one you uploaded before. Wide (landscape) photos look best. Any size is fine; the site shrinks it.
-3. Update **What the photo shows** with one short sentence, like "Crew installing new shingles on a two-story house". People who can't see the photo hear this, and Google reads it.
+1. Tap **Home page** and open the section with the photo, such as **Services**, then the item.
+2. Tap the photo box and upload a picture from your phone or computer, or pick one you uploaded before. Wide (landscape) photos look best. Any size is fine; your site shrinks it.
+3. Update **What the photo shows** with one short sentence, like "Front of the shop on a sunny morning". People who can't see the photo hear this, and Google reads it.
 4. Tap **Save**.
 
 Only use photos you took or have permission to use.
 
 ## 4. Publish
 
-Saving is publishing. Wait about two minutes, then refresh your website to see the change. If it hasn't changed after five minutes, or the page shows a red error when you save, text or email Martial Web Studios and say what you changed. Nothing is lost: every save is kept, and any earlier version can be brought back.
+Saving is publishing. Wait about two minutes, then refresh your website to see the change. If it hasn't changed after five minutes, or you see a red error when you save, contact your web designer and say what you changed. Nothing is lost: every save is kept, and any earlier version can be brought back.
 
 ## Tips
 

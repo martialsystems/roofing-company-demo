@@ -19,7 +19,7 @@ For Martial Web Studios. Updated 2026-11-30. This repository is the template: co
 4. Sign in at app.pagescms.org with GitHub (the martialsystems account). The first time only, install the **Pages CMS** GitHub App and allow it on the client's repository: **Only select repositories** keeps it off everything else. For later clients, add the repository to the existing installation.
 5. Open the project and check that **Business info** and **Home page** show the current values. Make one small test edit, save, and confirm the action runs and the live site changes. Change it back.
 6. Go to **Collaborators**, then **Invite collaborator**, and enter the owner's email. Invite a second address of your own first to see exactly what they see.
-7. Send the owner `OWNER_GUIDE.md` (or its PDF in `docs/`) with their business name filled in.
+7. Send the owner `docs/owner-guide.pdf`. It is generic, so it works for any client as is. Your own overview is `docs/setup-guide-for-sam.pdf` (internal, never send).
 
 ## Costs and limits
 
