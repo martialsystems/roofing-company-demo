@@ -11,7 +11,7 @@ hours:
   - days: Mon – Fri
     time: 7:00 AM – 6:00 PM
   - days: Sat
-    time: 8:00 AM – noon
+    time: 8:00 AM – 1:00 PM
   - days: Sun
     time: Closed
 hours_note: Storm line answered 24/7 at the same number.
