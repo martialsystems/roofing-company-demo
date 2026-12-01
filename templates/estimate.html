@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>Free roof estimate | {{ biz.name }}</title>
+<meta name="description" content="Request a free roof inspection and written estimate from {{ biz.name }} in {{ biz.address.city }}, {{ state_name }}. Roof leaking now? Call {{ biz.phone }}.">
+<link rel="canonical" href="https://martialsystems.github.io/roofing-company-demo/estimate.html">
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+<div class="page-h"><div class="wrap">
+<p class="crumb"><a href="./">Home</a></p>
+<h1>Request a free estimate</h1>
+<p>Tell us about the property and what you're seeing. A project lead will call you within one business day to set up an inspection.</p>
+</div></div>
+<div class="wrap pad">
+<div class="form-grid">
+<div>
+<p class="demo-note" id="demo-note"><b>This is a demo form.</b> Nothing you enter is sent or saved. A live site would send the request to the company's office and confirm by text or email.</p>
+<form id="req" novalidate aria-describedby="demo-note">
+<fieldset class="fld" data-req="need"><legend>What do you need?</legend><div class="opts tiles">
+<label class="opt"><input type="radio" name="need" value="Roof replacement"><span>Roof replacement</span></label>
+<label class="opt"><input type="radio" name="need" value="Repair or leak"><span>Repair or leak</span></label>
+<label class="opt"><input type="radio" name="need" value="Storm or hail damage"><span>Storm or hail damage</span></label>
+<label class="opt"><input type="radio" name="need" value="Gutters"><span>Gutters</span></label>
+<label class="opt"><input type="radio" name="need" value="Inspection"><span>Inspection only</span></label>
+<label class="opt"><input type="radio" name="need" value="Not sure"><span>Not sure yet</span></label>
+</div><p class="err" id="e-need"></p></fieldset>
+<div class="row c2">
+<div class="fld" data-req="name"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<div class="fld" data-req="phone"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+</div>
+<div class="row c2">
+<div class="fld"><label for="f-email">Email <span class="hint">(optional)</span></label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+<div class="fld" data-req="town"><label for="f-town">Town</label><select id="f-town" name="town" aria-describedby="e-town"><option value="">Choose one</option>{% for t in home.service_area.towns %}<option>{{ t }}</option>{% endfor %}<option>Somewhere else</option></select><p class="err" id="e-town"></p></div>
+</div>
+<div class="fld"><label for="f-addr">Street address <span class="hint">(optional, helps us plan the visit)</span></label><input id="f-addr" name="addr" type="text" autocomplete="address-line1"></div>
+<div class="row c2">
+<div class="fld"><label for="f-type">Building</label><select id="f-type" name="type"><option>House</option><option>Detached garage or shed</option><option>Rental property</option><option>Small business</option></select></div>
+<div class="fld"><label for="f-age">Roof age</label><select id="f-age" name="age"><option>Not sure</option><option>Under 10 years</option><option>10 to 20 years</option><option>Over 20 years</option></select></div>
+</div>
+<fieldset class="fld"><legend>Filing an insurance claim?</legend><div class="opts"><label class="opt"><input type="radio" name="ins" value="Yes"><span>Yes</span></label><label class="opt"><input type="radio" name="ins" value="No"><span>No</span></label><label class="opt"><input type="radio" name="ins" value="Not sure" checked><span>Not sure</span></label></div></fieldset>
+<fieldset class="fld"><legend>Best time to call</legend><div class="opts"><label class="opt"><input type="radio" name="time" value="Morning"><span>Morning</span></label><label class="opt"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label><label class="opt"><input type="radio" name="time" value="Evening"><span>After 5 PM</span></label><label class="opt"><input type="radio" name="time" value="Any" checked><span>Any time</span></label></div></fieldset>
+<div class="fld"><label for="f-note">What are you seeing? <span class="hint">(optional)</span></label><textarea id="f-note" name="note" aria-describedby="note-h"></textarea><p class="hint" id="note-h">For example "stain on the bedroom ceiling" or "shingles in the yard after Tuesday's storm".</p></div>
+<div class="hp" aria-hidden="true"><label for="f-web">Leave this field empty</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div><button class="btn" type="submit">Send request</button></div>
+<p class="err" id="e-form" role="alert"></p>
+</form>
+<div class="done" id="done" hidden tabindex="-1"><h2>Demo request received</h2><p>On a real site, the office would now get your request and call you to set up an inspection. In this demo nothing was sent or saved.</p><p id="done-sum"></p><a href="./">Back to the home page</a></div>
+</div>
+<aside class="side" aria-label="Other ways to reach us">
+<div class="box urgent"><h2>Roof leaking right now?</h2><p>Call <a href="{{ tel }}">{{ biz.phone }}</a>. The storm line is answered 24/7 and we can usually tarp the same day.</p></div>
+<div class="box"><h2>What happens next</h2><ol><li>We call within one business day.</li><li>A project lead inspects the roof and attic, about an hour.</li><li>You get an itemized estimate and photos by email.</li></ol></div>
+<div class="box"><h2>Office hours</h2>{% include "_hours.html" %}</div>
+</aside>
+</div>
+</div>
+</main>
+{% include "_footer.html" %}
+<script>
+(function(){var f=document.getElementById("req"),M={need:"Choose what you need.",name:"Enter your name.",phone:"Enter a phone number we can call.",town:"Choose your town."};
+function val(n){var el=f.elements[n];if(!el)return"";if(el.length&&!el.tagName){for(var i=0;i<el.length;i++)if(el[i].checked)return el[i].value;return""}return el.value.trim()}
+function check(n){var w=f.querySelector('[data-req="'+n+'"]'),v=val(n),bad=!v||(n==="phone"&&v.replace(/\D/g,"").length<10);var m=n==="phone"&&v?"Enter a 10-digit phone number.":M[n];w.classList.toggle("bad",bad);document.getElementById("e-"+n).textContent=bad?m:"";var i=w.querySelector("input,select");if(i&&i.type!=="radio")i.setAttribute("aria-invalid",bad?"true":"false");return!bad}
+Object.keys(M).forEach(function(n){f.querySelectorAll('[name="'+n+'"]').forEach(function(el){el.addEventListener("change",function(){if(f.querySelector('[data-req="'+n+'"]').classList.contains("bad"))check(n)})})});
+f.addEventListener("submit",function(e){e.preventDefault();if(f.elements.website.value)return;var ok=true,first=null;Object.keys(M).forEach(function(n){if(!check(n)){ok=false;if(!first)first=n}});
+var fe=document.getElementById("e-form");if(!ok){fe.textContent="Please fix the highlighted fields.";var el=f.querySelector('[name="'+first+'"]');el&&el.focus();return}fe.textContent="";
+document.getElementById("done-sum").textContent="You asked about: "+val("need").toLowerCase()+" in "+val("town")+", best time to call: "+val("time").toLowerCase()+".";
+f.hidden=true;var d=document.getElementById("done");d.hidden=false;d.focus();f.reset()})})();
+</script>
+</body>
+</html>

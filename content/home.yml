@@ -1,0 +1,230 @@
+search:
+  title: Thornbury Roofing Co. | Roofer in Holloway Bend, Kansas
+  description: >-
+    Family-owned roofer in Holloway Bend, Kansas since 1998. Roof replacement,
+    repairs, hail and storm damage, gutters and free inspections. Call (316)
+    555-0176.
+  share_text: >-
+    Roof replacement, repairs, storm damage and gutters in Holloway Bend,
+    Kansas.
+hero:
+  eyebrow: Residential roofing · Holloway Bend, Kansas
+  headline: A roof you won't have to think about for the next 30 years.
+  intro: >-
+    Replacements, repairs, hail claims and gutters, done by our own crew of
+    employees, not subcontractors. You get one project lead from the first
+    inspection to the final cleanup.
+  highlights:
+    - Family-owned since 1998
+    - State-registered and fully insured
+    - 10-year written workmanship warranty
+  photo: /photos/hero.jpg
+  photo_description: >-
+    Two-story gray house with a new charcoal architectural shingle roof under a
+    late-afternoon sky
+  photo_caption: Full tear-off and replacement, architectural shingles, Wren Valley
+at_a_glance:
+  - title: Free inspections
+    detail: Photos of everything we find
+  - title: Written estimates
+    detail: Itemized, no pressure, good for 60 days
+  - title: Insurance claims
+    detail: We meet your adjuster on the roof
+  - title: One-day installs
+    detail: Most homes, weather permitting
+services:
+  intro: >-
+    Asphalt shingle, metal and low-slope roofs on houses, garages and small
+    commercial buildings within about 40 miles of Holloway Bend.
+  items:
+    - title: Roof replacement
+      text: >-
+        Full tear-off down to the deck, new underlayment, ice and water shield
+        at the eaves and valleys, and ventilation checked and corrected. Most
+        houses are done in one day.
+      photo: /photos/crew.jpg
+      photo_description: >-
+        Two roofers in hard hats and fall-protection harnesses laying shingles
+        on a pitched roof
+      anchor: replacement
+    - title: Repairs and leaks
+      text: >-
+        Missing shingles, flashing around chimneys and vents, and leaks that
+        only show up in a hard rain. We find the source first, then quote the
+        fix.
+      photo: /photos/shingle.jpg
+      photo_description: Gloved hands nailing an architectural shingle along the nail line
+      anchor: repair
+    - title: Storm and hail damage
+      text: >-
+        Hail and wind inspections with dated photos, emergency tarping, and help
+        with the insurance paperwork. [What to do after a
+        storm](storm-damage.html)
+      photo: /photos/hail.jpg
+      photo_description: Hail hits on a shingle roof, a few circled in chalk during an inspection
+      anchor: storm
+    - title: Gutters
+      text: >-
+        Seamless aluminum gutters formed on site, oversized downspouts, guards
+        and repairs. We match colors to your trim.
+      photo: /photos/gutter.jpg
+      photo_description: New white seamless gutter and downspout at the corner of a roofline
+      anchor: gutters
+    - title: Inspections
+      text: >-
+        For buyers, sellers, insurance renewals or peace of mind. You get a
+        written report with photos and an honest read on how many years the roof
+        has left.
+      photo: /photos/inspect.jpg
+      photo_description: Roof inspector in a safety harness photographing shingles with a phone
+      anchor: inspections
+  last_card:
+    title: Not sure what you need?
+    text: >-
+      Tell us what you're seeing, like a stain on the ceiling or granules in the
+      gutters, and we'll come take a look. Inspections are free.
+    button: Book a free inspection
+storm_band:
+  label: Storm line, 24/7
+  headline: Hail or wind last night?
+  text: >-
+    If water is coming in, call us and we'll send a crew to tarp the roof,
+    usually the same day. If it's just a worry, book an inspection before you
+    call your insurance company so you know what's actually up there.
+  photo: /photos/storm.jpg
+  photo_description: >-
+    Roof with torn-off shingles, a fallen branch and a blue tarp after a
+    windstorm
+why:
+  label: Why Thornbury
+  headline: We'll still be here when the warranty matters.
+  text: >-
+    Every spring, trucks with out-of-state plates follow the hail into town.
+    We've been on the same road in Holloway Bend for 27 years, and we answer our
+    own phone.
+  points:
+    - title: Our crew, not subcontractors
+      text: >-
+        The people on your roof are Thornbury employees, trained on the same
+        install standards and covered by our insurance.
+    - title: Written, itemized estimates
+      text: >-
+        Every line is spelled out: tear-off, decking, underlayment, flashing,
+        vents, disposal. No "roof package" numbers.
+    - title: Photos at every step
+      text: >-
+        Before, during and after. If we replace rotten decking, you'll see it
+        before it's covered.
+    - title: A clean yard
+      text: >-
+        Tarps over landscaping, a magnetic sweep for nails, and the dumpster
+        gone within two days.
+process:
+  headline: From first call to final walk-through
+  steps:
+    - title: Inspection
+      text: >-
+        A project lead walks the roof and the attic, takes photos and listens to
+        what you've noticed. About an hour.
+    - title: Written estimate
+      text: >-
+        You get an itemized estimate and photo report by email, usually within
+        three business days.
+    - title: Choose materials
+      text: >-
+        Pick shingle color and style from real samples. We'll bring boards to
+        your driveway so you see them against your siding.
+    - title: Install day
+      text: >-
+        Crew arrives at 7 AM, landscaping is covered, and most homes are dried
+        in by afternoon.
+    - title: Walk-through
+      text: >-
+        Your project lead checks the work with you, hands over photos and the
+        warranty, and the final invoice comes after you're happy.
+reviews:
+  headline: What homeowners say
+  note: >-
+    Sample reviews written for this demo. A live site would show real reviews
+    with a link to where they were posted.
+  items:
+    - quote: >-
+        They showed me photos of the hail hits before I even called my
+        insurance. The adjuster agreed with every one. New roof was on in a day
+        and you couldn't find a nail in the yard.
+      name: Denise R.
+      town: Holloway Bend
+      job: roof replacement
+    - quote: >-
+        Two other companies wanted to replace the whole roof. Thornbury found a
+        cracked boot around the bathroom vent and fixed it for less than two
+        hundred dollars. That's who I'm calling in ten years.
+      name: Marcus T.
+      town: Kettle Grove
+      job: leak repair
+    - quote: >-
+        The estimate was the only one that listed everything. Same price at the
+        end as the start. The gutters they added fixed the water in our basement
+        too.
+      name: Lauren and Pete S.
+      town: Wren Valley
+      job: roof and gutters
+service_area:
+  headline: Holloway Bend and about 40 miles around
+  text: >-
+    We stay close so we can get back to you fast, for the install and for
+    anything after. Outside these towns? Call anyway. For larger jobs we travel
+    farther.
+  towns:
+    - Holloway Bend
+    - Kettle Grove
+    - Wren Valley
+    - Dunmore Station
+    - Larkfield
+    - Ostrander Mills
+    - Pruitt Crossing
+    - Hazelton Flats
+    - Cobb Creek
+    - West Ardley
+faq:
+  headline: Questions people ask us
+  items:
+    - question: How do I know if I need a new roof or just a repair?
+      answer: >-
+        Age is part of it. Most asphalt roofs here last 18 to 25 years. But the
+        real answer comes from looking: soft decking, widespread granule loss or
+        many cracked shingles point to replacement, while a single leak usually
+        doesn't. We'll tell you which, with photos.
+    - question: How much does a new roof cost?
+      answer: >-
+        It depends on size, pitch, layers to remove and the shingle you choose.
+        In this demo, a typical 1,800 square foot ranch home falls between
+        $11,000 and $16,000. A free inspection gets you an exact, written
+        number.
+    - question: Will you work with my insurance company?
+      answer: >-
+        Yes. We document the damage, meet your adjuster on the roof and send
+        them our estimate. You stay in charge of your claim. We never ask you to
+        sign it over to us.
+    - question: How long does a replacement take?
+      answer: >-
+        Most homes take one day. Larger or steeper roofs may take two. We won't
+        tear off a roof if rain is in the forecast.
+    - question: Do I need to be home during the install?
+      answer: >-
+        No, but we'll need access to an outdoor outlet and the driveway. Pets
+        are happier inside and away from the noise.
+    - question: What does the warranty cover?
+      answer: >-
+        The shingle maker covers the materials. Our 10-year workmanship warranty
+        covers how we installed them, including flashing and leaks caused by our
+        work. You get both in writing.
+    - question: Do you offer financing?
+      answer: >-
+        A live site would describe the company's financing partner here. Many
+        roofers offer plans through a third-party lender.
+bottom_banner:
+  headline: Get a straight answer about your roof.
+  text: >-
+    Free inspection and a written, itemized estimate. Most estimates are done
+    within three business days.

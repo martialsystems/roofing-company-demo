@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include "_head.html" %}
+<title>Storm and hail damage | {{ biz.name }}</title>
+<meta name="description" content="What to do after hail or wind damages your roof: stay safe, document, tarp, and get an inspection before you file. {{ biz.name }}, {{ biz.address.city }}, {{ biz.address.state }}.">
+<link rel="canonical" href="https://martialsystems.github.io/roofing-company-demo/storm-damage.html">
+<style>{% include "style.css" %}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{% include "_header.html" %}
+<main id="main">
+<div class="page-h"><div class="wrap">
+<p class="crumb"><a href="./">Home</a></p>
+<h1>Storm and hail damage</h1>
+<p>What to do in the first few days after hail or high wind, and how we help with the insurance claim without taking it over.</p>
+<div class="acts"><a class="btn" href="{{ tel }}">Storm line {{ biz.phone }}</a><a class="btn ghost" href="estimate.html">Book an inspection</a></div>
+</div></div>
+
+<section class="blk" aria-labelledby="first-h"><div class="wrap two">
+<div><h2 id="first-h">The first 48 hours</h2>
+<ol class="check">
+<li><h3>Stay off the roof</h3><p>Wet shingles and hidden damage make it dangerous. Look from the ground, and with binoculars if you have them.</p></li>
+<li><h3>Stop water from spreading</h3><p>Move belongings, put down buckets and towels, and switch off power to any light fixture with water in it.</p></li>
+<li><h3>Take photos</h3><p>Shingles in the yard, dents on gutters, vents and the car, and any stains inside. Note the date and time of the storm.</p></li>
+<li><h3>Get it tarped</h3><p>If water is coming in, call us. Emergency tarping protects the house, and most insurance policies expect you to prevent further damage.</p></li>
+<li><h3>Get an inspection before you file</h3><p>Knowing what's really on the roof helps you decide whether a claim is worth it and gives your adjuster a head start.</p></li>
+</ol></div>
+<figure class="photo">{{ img(home.storm_band.photo, "half", home.storm_band.photo_description) }}<figcaption>Wind damage with a fallen limb. An emergency tarp covers the open section until repairs.</figcaption></figure>
+</div></section>
+
+<section class="blk alt" aria-labelledby="signs-h"><div class="wrap two">
+<figure class="photo">{{ img(hail.photo, "half", hail.photo_description) }}<figcaption>Hail hits circled in chalk during an inspection.</figcaption></figure>
+<div><h2 id="signs-h">Signs of hail damage</h2><p>Hail damage is easy to miss from the ground. These are what we look for on the roof:</p>
+<ul class="ticks"><li>Dark spots where granules have been knocked off</li><li>Soft, bruised spots that give under a thumb</li><li>Cracked or split shingle edges</li><li>Dents in metal vents, flashing and gutters</li><li>Piles of granules at the bottom of downspouts</li></ul>
+<p>We circle each hit, photograph it with a scale, and count hits per 10 by 10 foot test square, which is how most adjusters measure it too.</p></div>
+</div></section>
+
+<section class="blk" aria-labelledby="claim-h"><div class="wrap">
+<div class="head"><h2 id="claim-h">How we help with your claim</h2><p>You're the policyholder and the claim stays yours. Here's our part.</p></div>
+<ol class="steps">
+<li><h3>Inspect and document</h3><p>Dated photos, test-square counts and notes on every slope, gutter and vent.</p></li>
+<li><h3>You file the claim</h3><p>Call your insurer with our report in hand. We'll explain anything in it.</p></li>
+<li><h3>Meet the adjuster</h3><p>We're on the roof with your adjuster so nothing gets missed.</p></li>
+<li><h3>Review the estimate</h3><p>We compare the insurer's estimate with ours line by line and tell you if something is left out.</p></li>
+<li><h3>Repair or replace</h3><p>Once you approve, we schedule the work and send the insurer the final paperwork.</p></li>
+</ol>
+<div class="note"><h3>Watch out for storm chasers</h3><p>Be careful with anyone who knocks on your door right after a storm, asks you to sign a contract before your adjuster has visited, or offers to "cover your deductible". A local roofer with a permanent address and references won't need to.</p></div>
+</div></section>
+{% include "_cta.html" %}
+</main>
+{% include "_footer.html" %}
+</body>
+</html>

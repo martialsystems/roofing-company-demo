@@ -1,0 +1,17 @@
+name: Thornbury Roofing Co.
+tagline: Holloway Bend, Kansas · since 1998
+phone: (316) 555-0176
+email: office@thornbury-roofing.example
+address:
+  street: 1410 Elevator Road
+  city: Holloway Bend
+  state: KS
+  zip: "67000"
+hours:
+  - days: Mon – Fri
+    time: 7:00 AM – 6:00 PM
+  - days: Sat
+    time: 8:00 AM – noon
+  - days: Sun
+    time: Closed
+hours_note: Storm line answered 24/7 at the same number.

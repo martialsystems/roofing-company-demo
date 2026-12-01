@@ -1,0 +1,8 @@
+{% if site.demo %}<aside class="demo-bar" aria-label="Demo notice"><div class="wrap"><span class="demo-tag">Demo</span> Concept site for a fictional roofing company. The name, phone numbers, address, reviews and prices on this site are made up.</div></aside>
+{% endif %}<header class="site"><div class="wrap">
+<a class="brand" href="./"><span>{% include "_logo.svg" %}</span><span><b>{{ biz.name }}</b><small>{{ biz.tagline }}</small></span></a>
+<nav class="main" aria-label="Main"><a href="{{ B }}#services">Services</a><a href="storm-damage.html">Storm damage</a><a href="{{ B }}#process">How it works</a><a href="{{ B }}#reviews">Reviews</a><a href="{{ B }}#area">Service area</a><a href="{{ B }}#faq">FAQ</a></nav>
+<a class="hcall" href="{{ tel }}"><small>Call or text</small> {{ biz.phone }}</a>
+<a class="btn sm hreq" href="estimate.html">Free estimate</a>
+<details class="menu"><summary aria-label="Menu">Menu</summary><nav class="drop" aria-label="Site menu"><a href="{{ B }}#services">Services</a><a href="storm-damage.html">Storm and hail damage</a><a href="{{ B }}#why">{{ home.why.label }}</a><a href="{{ B }}#process">How it works</a><a href="{{ B }}#reviews">Reviews</a><a href="{{ B }}#area">Service area</a><a href="{{ B }}#faq">FAQ</a><a href="estimate.html">Free estimate</a></nav></details>
+</div></header>

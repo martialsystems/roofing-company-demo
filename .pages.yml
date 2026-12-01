@@ -1,0 +1,229 @@
+# Pages CMS editor for the business owner. Docs: https://pagescms.org/docs/
+# The owner sees plain forms; every save commits to main and the site rebuilds (.github/workflows/deploy.yml).
+media:
+  - name: photos
+    label: Photos
+    input: photos
+    output: /photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+  config: false
+  commit:
+    templates:
+      update: 'Website edit: {path} (via Pages CMS)'
+      create: 'Website edit: add {path} (via Pages CMS)'
+
+components:
+  photo:
+    type: image
+    label: Photo
+    description: Tap to pick a photo or upload a new one from your phone or computer. Wide (landscape) photos look best.
+    required: true
+    options:
+      media: photos
+      extensions: [jpg, jpeg, png, webp]
+  photo_description:
+    type: string
+    label: What the photo shows
+    description: One short sentence for people who can't see the photo, and for Google. Example "Crew installing new shingles on a two-story house".
+    required: true
+    options:
+      maxlength: 160
+
+content:
+  - name: business
+    label: Business info
+    icon: Store01
+    type: file
+    path: content/business.yml
+    fields:
+      - name: name
+        label: Business name
+        type: string
+        required: true
+      - name: tagline
+        label: Short line under the name
+        description: Shown under your name at the top of every page. Example "Holloway Bend, Kansas · since 1998".
+        type: string
+        options:
+          maxlength: 60
+      - name: phone
+        label: Phone number
+        description: Every "Call" button on the site uses this number.
+        type: string
+        required: true
+        pattern:
+          regex: '^\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}$'
+          message: Type a 10-digit number, like (316) 555-0176
+      - name: email
+        label: Email address
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: That doesn't look like an email address
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: street, label: Street, type: string, required: true }
+          - { name: city, label: Town or city, type: string, required: true }
+          - { name: state, label: State, description: 'Two letters, like KS', type: string, required: true, pattern: { regex: '^[A-Z]{2}$', message: 'Two capital letters, like KS' } }
+          - { name: zip, label: ZIP code, type: string, required: true, pattern: { regex: '^\d{5}$', message: Five digits } }
+      - name: hours
+        label: Business hours
+        description: One line per day or group of days. Type the hours the way you'd say them, like "7:00 AM – 6:00 PM", "8:00 AM – noon" or "Closed". Drag lines to reorder.
+        type: object
+        list:
+          min: 1
+          max: 7
+          collapsible:
+            collapsed: false
+            summary: '{days}: {time}'
+        fields:
+          - { name: days, label: Days, description: 'Like "Mon – Fri", "Sat" or "Sun"', type: string, required: true }
+          - { name: time, label: Hours, description: 'Like "7:00 AM – 6:00 PM" or "Closed"', type: string, required: true }
+      - name: hours_note
+        label: Note under the hours
+        description: Optional. Example "Storm line answered 24/7 at the same number."
+        type: string
+
+  - name: home
+    label: Home page
+    icon: Home01
+    type: file
+    path: content/home.yml
+    fields:
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above the headline, type: string }
+          - { name: headline, label: Big headline, type: string, required: true, options: { maxlength: 90 } }
+          - { name: intro, label: Paragraph under the headline, type: text, options: { maxlength: 300 } }
+          - { name: highlights, label: Short selling points, description: 'Up to 3 short lines, like "Family-owned since 1998".', type: string, list: { max: 3 } }
+          - { name: photo, component: photo, label: Main photo }
+          - { name: photo_description, component: photo_description }
+          - { name: photo_caption, label: Caption under the photo, description: Optional, type: string }
+      - name: at_a_glance
+        label: Four quick facts (the strip under the top section)
+        type: object
+        list:
+          max: 4
+          collapsible: { collapsed: true, summary: '{title}' }
+        fields:
+          - { name: title, label: Fact, type: string, required: true }
+          - { name: detail, label: Small text under it, type: string }
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - { name: intro, label: Paragraph above the services, type: text }
+          - name: items
+            label: Services
+            description: Each one is a card with a photo. They also appear in the footer menu.
+            type: object
+            list:
+              min: 1
+              max: 9
+              collapsible: { collapsed: true, summary: '{title}' }
+            fields:
+              - { name: title, label: Service name, type: string, required: true }
+              - { name: text, label: Description, description: 'A few sentences. To add a link, type [link text](page.html).', type: text, required: true }
+              - { name: photo, component: photo }
+              - { name: photo_description, component: photo_description }
+              - { name: anchor, type: string, hidden: true }
+          - name: last_card
+            label: Last card (no photo)
+            type: object
+            fields:
+              - { name: title, label: Heading, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: button, label: Link text, type: string }
+      - name: storm_band
+        label: Storm section (dark band)
+        type: object
+        fields:
+          - { name: label, label: Small line above the headline, type: string }
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: photo, component: photo }
+          - { name: photo_description, component: photo_description }
+      - name: why
+        label: Why choose us
+        type: object
+        fields:
+          - { name: label, label: Small line above the headline, description: Also used in the phone menu., type: string, required: true }
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - name: points
+            label: Reasons
+            type: object
+            list: { max: 6, collapsible: { collapsed: true, summary: '{title}' } }
+            fields:
+              - { name: title, label: Reason, type: string, required: true }
+              - { name: text, label: Explanation, type: text }
+      - name: process
+        label: How it works (steps)
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string, required: true }
+          - name: steps
+            label: Steps
+            type: object
+            list: { max: 8, collapsible: { collapsed: true, summary: '{index}. {title}' } }
+            fields:
+              - { name: title, label: Step, type: string, required: true }
+              - { name: text, label: Explanation, type: text }
+      - name: reviews
+        label: Reviews
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: note, label: Small note under the headline, description: Optional. Example "From our Google reviews"., type: string }
+          - name: items
+            label: Reviews
+            description: Copy real reviews word for word, with the customer's OK.
+            type: object
+            list: { max: 9, collapsible: { collapsed: true, summary: '{name}, {town}' } }
+            fields:
+              - { name: quote, label: What they said, description: No need to type quotation marks., type: text, required: true }
+              - { name: name, label: Customer name, description: 'First name and last initial, like "Denise R."', type: string, required: true }
+              - { name: town, label: Town, type: string }
+              - { name: job, label: Job, description: Like "roof replacement", type: string }
+      - name: service_area
+        label: Service area
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: text, label: Text, type: text }
+          - { name: towns, label: Towns you serve, description: These also fill the town list on the estimate form., type: string, list: { min: 1, max: 30 } }
+      - name: faq
+        label: Questions and answers (FAQ)
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string, required: true }
+          - name: items
+            label: Questions
+            type: object
+            list: { max: 15, collapsible: { collapsed: true, summary: '{question}' } }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, description: Leave a blank line to start a new paragraph., type: text, required: true }
+      - name: bottom_banner
+        label: Banner at the bottom of every page
+        type: object
+        fields:
+          - { name: headline, label: Headline, type: string, required: true }
+          - { name: text, label: Text, type: text }
+      - name: search
+        label: How Google shows the home page
+        type: object
+        fields:
+          - { name: title, label: Page title, description: The blue link text in Google results. About 60 characters., type: string, required: true, options: { maxlength: 70 } }
+          - { name: description, label: Description, description: The gray text under it in Google. About 155 characters., type: text, options: { maxlength: 170 } }
+          - { name: share_text, label: Text shown when the link is shared on Facebook or in a text, type: string }
