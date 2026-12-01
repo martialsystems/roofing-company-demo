@@ -15,9 +15,57 @@
   var P = 'mws-chat';
   var side = cfg.position === 'left' ? 'left' : 'right';
   var low = cfg.bottomNarrow || cfg.bottom;
+  var clearProp = '--' + P + '-bottom-narrow';
+  var mq = w.matchMedia('(max-width:' + cfg.narrow + ')');
   // Lift the button (and panel) above a site's own fixed bottom bar on narrow screens.
+  // --mws-chat-bottom-narrow is set from the measured bar height when one is present.
   function lift(sel, add) {
-    return '.' + P + sel + '{bottom:calc(' + cfg.bottom + add + ')}@media (max-width:' + cfg.narrow + '){.' + P + sel + '{bottom:calc(' + low + add + ')}}';
+    return '.' + P + sel + '{bottom:calc(' + cfg.bottom + add + ')}@media (max-width:' + cfg.narrow + '){.' + P + sel + '{bottom:calc(var(' + clearProp + ',' + low + ')' + add + ')}}';
+  }
+  function barClearance() {
+    if (!d.body || !mq.matches) return 0;
+    var vh = w.innerHeight, vw = w.innerWidth, max = 0;
+    var xs = [vw * 0.25, vw * 0.5, vw * 0.75];
+    for (var i = 0; i < xs.length; i++) {
+      var stack = d.elementsFromPoint(xs[i], Math.max(0, vh - 2));
+      for (var j = 0; j < stack.length; j++) {
+        var el = stack[j];
+        if (!el || el === btn || el === d.body || el === d.documentElement) continue;
+        if (el.classList && (el.classList.contains(P) || el.classList.contains(P + '-btn'))) continue;
+        if (panel && (el === panel || panel.contains(el))) continue;
+        var cs = w.getComputedStyle(el);
+        if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (parseFloat(cs.opacity) === 0) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width < vw * 0.45 || r.height < 20 || r.height > vh * 0.45) continue;
+        if (r.bottom < vh - 4 || r.top >= vh) continue;
+        var need = vh - r.top;
+        if (need > max) max = need;
+      }
+    }
+    return max;
+  }
+  var clearT;
+  function applyClearance() {
+    var bar = barClearance();
+    if (bar) d.documentElement.style.setProperty(clearProp, (Math.round(bar) + 16) + 'px');
+    else d.documentElement.style.removeProperty(clearProp);
+  }
+  function scheduleClear() {
+    if (clearT) return;
+    clearT = w.requestAnimationFrame(function () { clearT = 0; applyClearance(); });
+  }
+  function watchClearance() {
+    applyClearance();
+    w.addEventListener('resize', scheduleClear);
+    if (w.visualViewport) {
+      w.visualViewport.addEventListener('resize', scheduleClear);
+      w.visualViewport.addEventListener('scroll', scheduleClear);
+    }
+    if (mq.addEventListener) mq.addEventListener('change', scheduleClear);
+    else if (mq.addListener) mq.addListener(scheduleClear);
+    if (w.ResizeObserver && d.body) new w.ResizeObserver(scheduleClear).observe(d.body);
+    if (w.MutationObserver && d.body) new w.MutationObserver(scheduleClear).observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
   }
 
   // Page load: one small fixed button. Fixed positioning, so nothing on the page moves.
@@ -33,7 +81,7 @@
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg>';
   btn.addEventListener('click', toggle, { once: false });
   (d.body ? Promise.resolve() : new Promise(function (r) { d.addEventListener('DOMContentLoaded', r); }))
-    .then(function () { d.body.appendChild(btn); });
+    .then(function () { d.body.appendChild(btn); watchClearance(); });
 
   var panel, log, input, form, sendBtn, opened = false, busy = false, built = null;
   var history = [], lead = { sent: false, name: '', phone: '', email: '' };
@@ -110,7 +158,7 @@
         c + '-send{font:inherit;font-weight:600;padding:0 16px;min-height:44px;border:0;border-radius:10px;background:' + a + ';color:#fff;cursor:pointer}',
         c + '-send[disabled]{opacity:.6;cursor:default}',
         c + '-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:0!important;width:100vw;height:min(88vh,100%);border-radius:14px 14px 0 0}}',
+        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:var(' + clearProp + ',' + low + ')!important;width:100vw;height:min(88vh,calc(100vh - var(' + clearProp + ',' + low + ')));height:min(88vh,calc(100dvh - var(' + clearProp + ',' + low + ')));border-radius:14px 14px 0 0}}',
         '@media print{' + c + '{display:none}}'
       ].join('');
       d.head.appendChild(s);
@@ -146,6 +194,7 @@
       panel.querySelector('.' + P + '-x').addEventListener('click', close);
       form.addEventListener('submit', onSubmit);
       d.body.appendChild(panel);
+      applyClearance();
       add('bot', cfg.greeting || ('Hi! Ask me anything about ' + cfg.business + '.'));
     });
   }
