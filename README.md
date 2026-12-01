@@ -22,7 +22,6 @@ The photos were made with an AI image generator for this demo, checked one by on
 The business owner edits the text, hours, phone number, services, reviews, FAQ and photos in [Pages CMS](https://pagescms.org/) (free, open source, MIT), a form-based editor that saves straight to this repository. Owners are invited by email and need no GitHub account. Every save rebuilds and republishes the site through GitHub Actions in about a minute.
 
 - Owner instructions: [OWNER_GUIDE.md](OWNER_GUIDE.md) ([PDF](docs/owner-guide.pdf))
-- Setting it up for a new client: [docs/NEW_CLIENT_CHECKLIST.md](docs/NEW_CLIENT_CHECKLIST.md); designer overview: [SETUP_FOR_SAM.md](SETUP_FOR_SAM.md) ([PDF](docs/setup-guide-for-sam.pdf))
 
 ## Tech
 

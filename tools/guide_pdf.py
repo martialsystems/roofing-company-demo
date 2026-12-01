@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Render the two guides to PDF (styled HTML printed by headless Chrome).
+"""Render OWNER_GUIDE.md to docs/owner-guide.pdf (styled HTML printed by headless Chrome).
 
-  OWNER_GUIDE.md   -> docs/owner-guide.pdf          (client-facing, sendable)
-  SETUP_FOR_SAM.md -> docs/setup-guide-for-sam.pdf  (internal)
-
-The HTML used for each PDF is kept next to it in .tmp/ for the layout check:
+The HTML is kept in .tmp/ for the layout check:
   python /workspace/site-qa/tools/pdf_layout_check.py docs/owner-guide.pdf=.tmp/owner-guide.html
 Needs: pip install markdown, and google-chrome or chromium on PATH.
 """
@@ -19,7 +16,6 @@ import markdown
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GUIDES = [
     ("OWNER_GUIDE.md", "owner-guide", "Website editing guide", "for website owners", True),
-    ("SETUP_FOR_SAM.md", "setup-guide-for-sam", "Martial Web Studios, internal", "internal only, do not send to clients", False),
 ]
 CSS = """
 @page { size: Letter; margin: 0.5in 0.7in; }
