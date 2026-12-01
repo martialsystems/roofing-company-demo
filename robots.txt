@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://martialsystems.github.io/roofing-company-demo/sitemap.xml
