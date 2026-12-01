@@ -1,22 +1,211 @@
 {
-  "business": "Thornbury Roofing Co.",
-  "greeting": "Hi! Ask about free inspections, estimates, storm damage, gutters or our hours.",
-  "fallback": "I'm not sure about that one. Call the office at (316) 555-0176 and we'll sort it out.",
-  "leadAsk": "Happy to set that up. What's your name and the best phone number or email to reach you?",
-  "leadThanks": "Thanks{name}! On the live site, your details would go to the office by email and a project lead would call you to schedule the inspection.",
-  "answers": [
-    {"priority": true, "k": ["leak now", "leaking now", "water coming", "ceiling caving", "tarp", "emergency"], "a": "For an active leak, call the storm line at (316) 555-0176. It's answered 24/7, and we do emergency tarping. If water is near wiring or lights, keep clear and turn off that circuit."},
-    {"k": ["hour", "open", "close", "saturday", "sunday", "weekend", "when"], "a": "The office is open Mon to Fri 7 AM to 6 PM and Sat 8 AM to noon, closed Sunday. The storm line at (316) 555-0176 is answered 24/7."},
-    {"k": ["price", "cost", "how much", "expensive", "per square"], "a": "Every roof is different, so we don't quote prices in chat. Inspections are free and written estimates are itemized and good for 60 days. Want us to schedule one?"},
-    {"k": ["hail", "storm", "wind", "insurance", "claim", "adjuster"], "a": "We do hail and wind inspections with dated photos, emergency tarping, and we'll meet your adjuster on the roof. See the What to do after a storm page for next steps."},
-    {"k": ["inspect", "free", "look at"], "a": "Inspections are free. You get photos of everything we find and an honest read on how many years the roof has left. Want to schedule one?"},
-    {"k": ["replace", "new roof", "shingle", "metal", "tear off", "tear-off", "how long"], "a": "Full replacements go down to the deck with new underlayment and ice and water shield. Most houses are done in one day, weather permitting. We install asphalt shingle, metal and low-slope roofs."},
-    {"k": ["repair", "leak", "flashing", "missing", "chimney"], "a": "We find the source of a leak first, then quote the fix: missing shingles, flashing around chimneys and vents, and leaks that only show up in hard rain."},
-    {"k": ["gutter", "downspout", "guard"], "a": "We form seamless aluminum gutters on site, with oversized downspouts, guards and repairs, color-matched to your trim."},
-    {"k": ["warranty", "guarantee", "insured", "license", "subcontract"], "a": "We're family-owned since 1998, state-registered and fully insured, with a 10-year written workmanship warranty. Our own employees do the work, not subcontractors."},
-    {"k": ["area", "where", "serve", "town", "miles", "address", "location"], "a": "We work within about 40 miles of Holloway Bend, Kansas. The office is at 1410 Elevator Road."},
-    {"k": ["financ", "payment", "pay"], "a": "I don't have payment or financing details. Your project lead can go over that with your estimate, or call (316) 555-0176."},
-    {"k": ["phone", "call", "contact", "email"], "a": "Call (316) 555-0176 or email office@thornbury-roofing.example."},
-    {"k": ["hi", "hello", "hey"], "a": "Hi! Need an inspection, a repair, or help after a storm?"}
-  ]
+ "business": "Thornbury Roofing Co.",
+ "greeting": "Hi! Ask about free inspections, estimates, storm damage, gutters or our hours.",
+ "fallback": "I'm not sure about that one. Leave your details below and the office will get back to you, or call (316) 555-0176.",
+ "leadAsk": "Happy to set that up. Leave your name and a phone number or email below and the office will call to schedule.",
+ "leadThanks": "Thanks{name}! On the live site, your details would go to the office by email and a project lead would call you to schedule the inspection.",
+ "answers": [
+  {
+   "priority": true,
+   "k": [
+    "leak now",
+    "leaking now",
+    "water coming",
+    "ceiling caving",
+    "emergency"
+   ],
+   "a": "For an active leak, call the storm line at (316) 555-0176. It's answered 24/7 and we can usually tarp the roof the same day. Move belongings, put down buckets and towels, and switch off power to any light fixture with water in it."
+  },
+  {
+   "k": [
+    "hour",
+    "open",
+    "close",
+    "saturday",
+    "sunday",
+    "weekend",
+    "when"
+   ],
+   "a": "The office is open Mon to Fri 7 AM to 6 PM and Sat 8 AM to noon, closed Sunday. The storm line at (316) 555-0176 is answered 24/7."
+  },
+  {
+   "k": [
+    "price",
+    "cost",
+    "how much",
+    "expensive",
+    "per square"
+   ],
+   "a": "The only price on the site is in the demo FAQ: a typical 1,800 sq ft ranch home roof runs $11,000 to $16,000. Repairs and gutters aren't priced; a free inspection gets you a written, itemized estimate. See [the FAQ](./#faq)."
+  },
+  {
+   "k": [
+    "hail",
+    "storm",
+    "wind",
+    "insurance",
+    "claim",
+    "adjuster"
+   ],
+   "a": "Storm and hail damage: dated photos, emergency tarping, and we meet your adjuster on the roof. The claim stays yours; we never ask you to sign it over. See [the storm damage page](storm-damage.html)."
+  },
+  {
+   "k": [
+    "look at",
+    "free"
+   ],
+   "a": "Inspections are free. You get photos of everything we find and an honest read on how many years the roof has left. Want to schedule one?"
+  },
+  {
+   "k": [
+    "how long",
+    "one day"
+   ],
+   "a": "Most homes take one day; larger or steeper roofs may take two. We won't tear off a roof if rain is in the forecast."
+  },
+  {
+   "k": [
+    "warranty",
+    "guarantee",
+    "insured",
+    "license",
+    "subcontract"
+   ],
+   "a": "Family-owned since 1998, state-registered and fully insured, with a 10-year written workmanship warranty (the shingle maker covers materials). Our crew are our own employees, not subcontractors."
+  },
+  {
+   "k": [
+    "area",
+    "where",
+    "serve",
+    "town",
+    "miles",
+    "address",
+    "location"
+   ],
+   "a": "We work within about 40 miles of Holloway Bend, Kansas, and we travel farther for larger jobs. The office is at 1410 Elevator Road. See [service area](./#area)."
+  },
+  {
+   "k": [
+    "financ",
+    "payment",
+    "pay"
+   ],
+   "a": "The site doesn't cover payment or financing. Leave your details below and the office can go over it, or call (316) 555-0176.",
+   "contact": true
+  },
+  {
+   "k": [
+    "be home",
+    "be there",
+    "during the install",
+    "pets"
+   ],
+   "a": "You don't need to be home during the install, but we need access to an outdoor outlet and the driveway. Pets are happier inside."
+  },
+  {
+   "k": [
+    "phone",
+    "call",
+    "contact",
+    "email"
+   ],
+   "a": "Call (316) 555-0176 or email office@thornbury-roofing.example."
+  },
+  {
+   "k": [
+    "hi",
+    "hello",
+    "hey"
+   ],
+   "a": "Hi! Need an inspection, a repair, or help after a storm?"
+  }
+ ],
+ "noItem": "I don't see \"{thing}\" listed on this site, so I can't answer that. Leave your details below and the office will get back to you.",
+ "contactIntro": "The office will get back to you.",
+ "noteHint": "What are you seeing? For example, a ceiling stain or missing shingles. (300 characters max)",
+ "items": [
+  {
+   "k": [
+    "new roof",
+    "roof replacement",
+    "replace",
+    "replacement",
+    "reroof",
+    "re-roof",
+    "tear off",
+    "tear-off"
+   ],
+   "a": "Replacements go down to the deck with new underlayment and ice and water shield at the eaves and valleys. Most houses are done in one day. The site's demo FAQ says a typical 1,800 sq ft ranch home runs $11,000 to $16,000, and a free inspection gets you an exact written number. See [the FAQ](./#faq)."
+  },
+  {
+   "k": [
+    "metal roof",
+    "metal"
+   ],
+   "a": "Metal roofs are among the roof types listed, along with asphalt shingle and low-slope roofs.",
+   "noPrice": "The site doesn't list a price for that. Inspections are free and you get a written, itemized estimate, usually within three business days. Leave your details below and the office will get back to you."
+  },
+  {
+   "k": [
+    "shingle",
+    "asphalt"
+   ],
+   "a": "Asphalt shingle roofs are the main roof type listed. You pick color and style from real samples brought to your driveway.",
+   "noPrice": "The site doesn't list a price for that. Inspections are free and you get a written, itemized estimate, usually within three business days. Leave your details below and the office will get back to you."
+  },
+  {
+   "k": [
+    "low-slope",
+    "flat roof",
+    "low slope",
+    "commercial"
+   ],
+   "a": "Low-slope roofs and small commercial buildings are listed, within about 40 miles of Holloway Bend.",
+   "noPrice": "The site doesn't list a price for that. Inspections are free and you get a written, itemized estimate, usually within three business days. Leave your details below and the office will get back to you."
+  },
+  {
+   "k": [
+    "repair",
+    "leak",
+    "flashing",
+    "missing shingle",
+    "chimney",
+    "vent"
+   ],
+   "a": "Repairs cover missing shingles, flashing around chimneys and vents, and leaks that only show up in hard rain. We find the source first, then quote the fix. See [repairs](./#repair).",
+   "noPrice": "The site doesn't list a price for that. Inspections are free and you get a written, itemized estimate, usually within three business days. Leave your details below and the office will get back to you."
+  },
+  {
+   "k": [
+    "gutter",
+    "downspout",
+    "gutter guard"
+   ],
+   "a": "Gutters are seamless aluminum, formed on site, with oversized downspouts, guards and repairs, color-matched to your trim. See [gutters](./#gutters).",
+   "noPrice": "The site doesn't list a price for that. Inspections are free and you get a written, itemized estimate, usually within three business days. Leave your details below and the office will get back to you."
+  },
+  {
+   "k": [
+    "inspection",
+    "inspect"
+   ],
+   "a": "Inspections are free. A project lead walks the roof and attic in about an hour, and you get photos and an honest read on how many years the roof has left. See [inspections](./#inspections)."
+  },
+  {
+   "k": [
+    "estimate",
+    "quote"
+   ],
+   "a": "Estimates are free, written and itemized, good for 60 days, and usually done within three business days. You can request one on [the free estimate page](estimate.html).",
+   "contact": true
+  },
+  {
+   "k": [
+    "tarp",
+    "tarping"
+   ],
+   "a": "Emergency tarping is available through the 24/7 storm line at (316) 555-0176, usually the same day."
+  }
+ ]
 }

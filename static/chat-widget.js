@@ -37,6 +37,7 @@
 
   var panel, log, input, form, sendBtn, opened = false, busy = false, built = null;
   var history = [], lead = { sent: false, name: '', phone: '', email: '' };
+  var misses = 0, dismissedAt = -1, card = null, talk, body;
 
   function toggle() { opened ? close() : open(); }
 
@@ -67,33 +68,50 @@
       : Promise.resolve({});
     return load.then(function (extra) {
       cfg = merge(extra || {});
-      var a = cfg.accent;
+      var a = cfg.accent, c = '.' + P;
       var s = d.createElement('style');
       s.id = P + '-css';
       s.textContent = [
         lift('', ' + 68px'),
-        '.' + P + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 140px));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
-        '.' + P + '[hidden]{display:none}',
+        c + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
+        c + '[hidden],' + c + ' [hidden]{display:none!important}',
         '@keyframes ' + P + '-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
-        '@media (prefers-reduced-motion:reduce){.' + P + '{animation:none}}',
-        '.' + P + ' *{box-sizing:border-box}',
-        '.' + P + '-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:' + a + ';color:#fff}',
-        '.' + P + '-head h2{margin:0;font-size:16px;font-weight:600;flex:1;color:#fff;font-family:inherit}',
-        '.' + P + '-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -8px -8px 0;cursor:pointer;border-radius:8px}',
-        '.' + P + '-x:focus-visible,.' + P + '-send:focus-visible{outline:3px solid #1b1b1b;outline-offset:2px}',
-        '.' + P + '-note{margin:0;padding:6px 14px;font-size:13px;background:#f3f3f3;color:#3d3d3d;border-bottom:1px solid #e2e2e2}',
-        '.' + P + '-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}',
-        '.' + P + '-m{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}',
-        '.' + P + '-bot{align-self:flex-start;background:#f0f0f0;color:#1b1b1b;border-bottom-left-radius:4px}',
-        '.' + P + '-me{align-self:flex-end;background:' + a + ';color:#fff;border-bottom-right-radius:4px}',
-        '.' + P + '-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e2e2;margin:0}',
-        '.' + P + '-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #767676;border-radius:10px;color:#1b1b1b;background:#fff}',
-        '.' + P + '-form input:focus{outline:2px solid ' + a + ';outline-offset:1px}',
-        '.' + P + '-send{font:inherit;font-weight:600;padding:0 16px;min-height:44px;border:0;border-radius:10px;background:' + a + ';color:#fff;cursor:pointer}',
-        '.' + P + '-send[disabled]{opacity:.6;cursor:default}',
-        '.' + P + '-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-        '@media (max-width:480px){.' + P + '{' + side + ':0;bottom:0!important;width:100vw;height:min(88vh,100%);border-radius:14px 14px 0 0}}',
-        '@media print{.' + P + '{display:none}}'
+        '@media (prefers-reduced-motion:reduce){' + c + '{animation:none}}',
+        c + ' *{box-sizing:border-box}',
+        c + '-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:' + a + ';color:#fff}',
+        c + '-head h2{margin:0;font-size:16px;font-weight:600;flex:1;color:#fff;font-family:inherit}',
+        c + '-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -8px -8px 0;cursor:pointer;border-radius:8px}',
+        c + '-x:focus-visible,' + c + '-send:focus-visible,' + c + '-link:focus-visible{outline:3px solid #1b1b1b;outline-offset:2px}',
+        c + '-note{margin:0;padding:6px 14px;font-size:13px;background:#f3f3f3;color:#3d3d3d;border-bottom:1px solid #e2e2e2}',
+        c + '-body{flex:1;overflow-y:auto;padding:12px 14px;overscroll-behavior:contain}',
+        c + '-log{display:flex;flex-direction:column;gap:8px}',
+        c + '-m{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}',
+        c + '-bot{align-self:flex-start;background:#f0f0f0;color:#1b1b1b;border-bottom-left-radius:4px}',
+        c + '-a{color:inherit;text-decoration:underline;font-weight:600}',
+        c + '-a:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}',
+        c + '-me{align-self:flex-end;background:' + a + ';color:#fff;border-bottom-right-radius:4px}',
+        c + '-card{margin:10px 0 2px;padding:12px;border:1px solid #c9c9c9;border-radius:12px;background:#fafafa}',
+        c + '-card h3{margin:0 0 4px;font-size:15px;font-family:inherit;color:#1b1b1b}',
+        c + '-card p{margin:0 0 8px;font-size:14px;color:#3d3d3d}',
+        c + '-card label{display:block;font-size:14px;font-weight:600;margin:8px 0 3px;color:#1b1b1b}',
+        c + '-card label span{font-weight:400;color:#4a4a4a}',
+        c + '-card input,' + c + '-card textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #767676;border-radius:8px;color:#1b1b1b;background:#fff}',
+        c + '-card textarea{min-height:60px;resize:vertical}',
+        c + '-card [aria-invalid="true"]{border-color:#b00020;border-width:2px}',
+        c + '-card input:focus,' + c + '-card textarea:focus,' + c + '-form input:focus{outline:2px solid ' + a + ';outline-offset:1px}',
+        c + '-hint{display:block;font-size:13px;color:#4a4a4a;margin-top:2px}',
+        c + '-err{color:#b00020!important;font-weight:600;font-size:14px!important;margin:8px 0 0!important}',
+        c + '-consent{font-size:13px!important;margin:10px 0!important}',
+        c + '-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+        c + '-link{background:none;border:0;padding:6px 2px;min-height:32px;font:inherit;font-size:14px;color:#1b1b1b;text-decoration:underline;cursor:pointer}',
+        c + '-talk{padding:2px 12px;border-top:1px solid #e2e2e2;text-align:right}',
+        c + '-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e2e2;margin:0}',
+        c + '-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #767676;border-radius:10px;color:#1b1b1b;background:#fff}',
+        c + '-send{font:inherit;font-weight:600;padding:0 16px;min-height:44px;border:0;border-radius:10px;background:' + a + ';color:#fff;cursor:pointer}',
+        c + '-send[disabled]{opacity:.6;cursor:default}',
+        c + '-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:0!important;width:100vw;height:min(88vh,100%);border-radius:14px 14px 0 0}}',
+        '@media print{' + c + '{display:none}}'
       ].join('');
       d.head.appendChild(s);
 
@@ -109,16 +127,22 @@
         '<button type="button" class="' + P + '-x" aria-label="Close chat">&times;</button></div>' +
         (demo ? '<p class="' + P + '-note">Demo: sample replies, nothing is sent.</p>' : '') +
         (cfg.notice ? '<p class="' + P + '-note ' + P + '-notice"></p>' : '') +
-        '<div class="' + P + '-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Chat messages"></div>' +
+        '<div class="' + P + '-body" role="region" aria-label="Conversation" tabindex="0">' +
+        '<div class="' + P + '-log" role="log" aria-live="polite" aria-relevant="additions"></div></div>' +
+        '<div class="' + P + '-talk"><button type="button" class="' + P + '-link"></button></div>' +
         '<form class="' + P + '-form"><label class="' + P + '-sr" for="' + P + '-in">Type your message</label>' +
         '<input id="' + P + '-in" type="text" autocomplete="off" maxlength="500" placeholder="Type a question">' +
         '<button type="submit" class="' + P + '-send">Send</button></form>';
       panel.querySelector('h2').textContent = 'Chat with ' + cfg.business;
       if (cfg.notice) panel.querySelector('.' + P + '-notice').textContent = cfg.notice;
+      body = panel.querySelector('.' + P + '-body');
       log = panel.querySelector('.' + P + '-log');
       form = panel.querySelector('form');
-      input = panel.querySelector('input');
+      input = form.querySelector('input');
       sendBtn = panel.querySelector('.' + P + '-send');
+      talk = panel.querySelector('.' + P + '-talk');
+      talk.firstChild.textContent = cfg.talkLabel || 'Talk to a person';
+      talk.firstChild.addEventListener('click', function () { showCard(true); });
       panel.querySelector('.' + P + '-x').addEventListener('click', close);
       form.addEventListener('submit', onSubmit);
       d.body.appendChild(panel);
@@ -126,12 +150,11 @@
     });
   }
 
-
   function onKey(e) {
     if (!opened) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key !== 'Tab') return;
-    var f = [].filter.call(panel.querySelectorAll('button,input,[tabindex="0"]'), function (el) { return !el.disabled; });
+    var f = [].filter.call(panel.querySelectorAll('button,input,textarea,a[href],[tabindex="0"]'), function (el) { return !el.disabled && !el.closest('[hidden]'); });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1], cur = d.activeElement;
     if (!panel.contains(cur)) { e.preventDefault(); first.focus(); }
@@ -143,10 +166,24 @@
     var p = d.createElement('p');
     p.className = P + '-m ' + P + '-' + who;
     if (who === 'me') { var sr = d.createElement('span'); sr.className = P + '-sr'; sr.textContent = 'You: '; p.appendChild(sr); }
-    p.appendChild(d.createTextNode(text));
+    if (who === 'bot') linkify(p, text); else p.appendChild(d.createTextNode(text));
     log.appendChild(p);
-    log.scrollTop = log.scrollHeight;
+    scroll();
   }
+  // [label](href) in bot text becomes a link; only same-site relative hrefs are allowed.
+  function linkify(p, text) {
+    var re = /\[([^\]]{1,60})\]\((\.\/[^)\s]*|#[^)\s]*|[a-z0-9-]+\.html(?:#[^)\s]*)?)\)/gi, last = 0, m;
+    while ((m = re.exec(text))) {
+      p.appendChild(d.createTextNode(text.slice(last, m.index)));
+      var a = d.createElement('a');
+      a.href = m[2]; a.textContent = m[1]; a.className = P + '-a';
+      a.addEventListener('click', function () { if (w.innerWidth <= 960) close(); });
+      p.appendChild(a);
+      last = re.lastIndex;
+    }
+    p.appendChild(d.createTextNode(text.slice(last)));
+  }
+  function scroll() { body.scrollTop = body.scrollHeight; }
 
   function onSubmit(e) {
     e.preventDefault();
@@ -157,12 +194,102 @@
     history.push({ role: 'user', content: text });
     sniff(text);
     busy = true; sendBtn.disabled = true;
-    (demo ? demoReply(text) : liveReply()).then(function (reply) {
-      history.push({ role: 'assistant', content: reply });
-      add('bot', reply);
-    }).then(function () { busy = false; sendBtn.disabled = false; input.focus(); });
+    (demo ? demoReply(text) : liveReply()).then(function (r) {
+      history.push({ role: 'assistant', content: r.text });
+      add('bot', r.text);
+      busy = false; sendBtn.disabled = false;
+      if (r.contact) { misses++; if (!lead.sent && (dismissedAt < 0 || misses - dismissedAt >= 2)) return showCard(false); }
+      input.focus();
+    });
   }
 
+  // Inline contact card: shown when the bot can't answer, or from "Talk to a person".
+  function field(id, label, type, extra) {
+    return '<label for="' + P + '-c-' + id + '">' + label + '</label><input id="' + P + '-c-' + id + '" name="' + id + '" type="' + type + '" ' + (extra || '') + '>';
+  }
+  function showCard(manual) {
+    if (lead.sent && !manual) return;
+    if (card) { card.querySelector('input').focus(); scroll(); return; }
+    var phoneOnly = !!cfg.phoneOnly;
+    card = d.createElement('form');
+    card.className = P + '-card';
+    card.setAttribute('aria-labelledby', P + '-c-title');
+    card.noValidate = true;
+    card.innerHTML =
+      '<h3 id="' + P + '-c-title" tabindex="-1"></h3><p class="' + P + '-c-intro"></p>' +
+      field('name', 'Name', 'text', 'autocomplete="name" maxlength="80" required aria-required="true"') +
+      field('phone', 'Phone' + (phoneOnly ? '' : ' <span>(or email)</span>'), 'tel', 'autocomplete="tel" maxlength="25"' + (phoneOnly ? ' required aria-required="true"' : '')) +
+      (phoneOnly ? '' : field('email', 'Email <span>(or phone)</span>', 'email', 'autocomplete="email" maxlength="120"')) +
+      '<label for="' + P + '-c-note"><b class="' + P + '-c-notelabel"></b> <span>(optional)</span></label>' +
+      '<textarea id="' + P + '-c-note" name="note" maxlength="300" aria-describedby="' + P + '-c-hint"></textarea>' +
+      '<span class="' + P + '-hint" id="' + P + '-c-hint"></span>' +
+      '<p class="' + P + '-err" id="' + P + '-c-err" role="alert"></p>' +
+      '<p class="' + P + '-consent"></p>' +
+      '<div class="' + P + '-row"><button type="submit" class="' + P + '-send">Send</button>' +
+      '<button type="button" class="' + P + '-link ' + P + '-c-later">Not now</button></div>';
+    card.querySelector('h3').textContent = cfg.contactTitle || 'Leave your details';
+    card.querySelector('.' + P + '-c-intro').textContent = cfg.contactIntro || ('Someone from ' + cfg.business + ' will get back to you.');
+    card.querySelector('.' + P + '-c-notelabel').textContent = cfg.noteLabel || 'Short note';
+    card.querySelector('.' + P + '-hint').textContent = cfg.noteHint || 'What can we help with? (300 characters max)';
+    card.querySelector('.' + P + '-consent').textContent = cfg.consent || ('By sending, you agree that ' + cfg.business + ' may contact you about your question.');
+    var err = card.querySelector('.' + P + '-err');
+    err.hidden = true;
+    var f = function (n) { return card.querySelector('[name="' + n + '"]'); };
+    if (f('name') && lead.name) f('name').value = lead.name;
+    if (f('phone') && lead.phone) f('phone').value = lead.phone;
+    if (f('email') && lead.email) f('email').value = lead.email;
+    card.querySelector('.' + P + '-c-later').addEventListener('click', function () { removeCard(); if (!manual) dismissedAt = misses; input.focus(); });
+    card.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = { name: f('name').value.trim(), phone: f('phone').value.trim(), email: f('email') ? f('email').value.trim() : '', note: f('note').value.trim().slice(0, 300) };
+      var bad = [], msg = [];
+      [].forEach.call(card.querySelectorAll('input'), function (el) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); });
+      if (!v.name) { bad.push('name'); msg.push('Please enter your name.'); }
+      var digits = v.phone.replace(/\D/g, '');
+      var phoneOk = digits.length >= 10 && digits.length <= 15, emailOk = /^[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}$/i.test(v.email);
+      if (phoneOnly) { if (!phoneOk) { bad.push('phone'); msg.push('Please enter a phone number with area code.'); } }
+      else if (v.phone && !phoneOk) { bad.push('phone'); msg.push('Please check the phone number (include the area code).'); }
+      else if (v.email && !emailOk) { bad.push('email'); msg.push('Please check the email address.'); }
+      else if (!v.phone && !v.email) { bad.push('phone', 'email'); msg.push('Please enter a phone number or an email.'); }
+      if (bad.length) {
+        bad.forEach(function (n) { f(n).setAttribute('aria-invalid', 'true'); f(n).setAttribute('aria-describedby', P + '-c-err'); });
+        err.textContent = msg.join(' '); err.hidden = false;
+        f(bad[0]).focus();
+        return;
+      }
+      err.hidden = true;
+      var sb = card.querySelector('.' + P + '-send');
+      sb.disabled = true; sb.textContent = 'Sending…';
+      (demo ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 450); }) : postLead(v)).then(function (j) {
+        if (!j.ok) {
+          sb.disabled = false; sb.textContent = 'Send';
+          err.textContent = j.error || 'Sorry, that did not send. Please call us instead.'; err.hidden = false;
+          return;
+        }
+        lead.sent = true; lead.name = v.name;
+        removeCard();
+        talk.hidden = true;
+        var t = (cfg.contactThanks || (demo ? 'Thanks{name}! This is a demo, so nothing was sent. On a live site, your details would go to the team by email.' : 'Thanks{name}! We got your details and will be in touch soon.'))
+          .replace('{name}', v.name ? ', ' + v.name.split(' ')[0] : '');
+        history.push({ role: 'assistant', content: t });
+        add('bot', t);
+        input.focus();
+      });
+    });
+    body.appendChild(card);
+    scroll();
+    card.querySelector('h3').focus();
+  }
+  function removeCard() { if (card) { card.parentNode.removeChild(card); card = null; } }
+
+  function postLead(v) {
+    return fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'lead', lead: v, messages: history.slice(-12), page: w.location.pathname })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok === true, error: j.error }; }); })
+      .catch(function () { return { ok: false }; });
+  }
   // Pull contact details out of what the visitor typed.
   var EMAIL = /[^\s@<>()]+@[^\s@<>()]+\.[a-z]{2,}/i;
   var PHONE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/;
@@ -183,6 +310,7 @@
   function cap(x) { return x.replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
   function hasLead() { return !lead.sent && !!(lead.phone || (lead.email && !cfg.phoneOnly)) && !!(lead.name || history.some(function (h) { return h.role === 'user' && INTENT.test(h.content); })); }
 
+
   function liveReply() {
     var ctl = w.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { ctl && ctl.abort(); }, 20000);
@@ -194,33 +322,65 @@
     }).then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         if (j.lead) lead.sent = true;
-        return j.reply || j.error || 'Sorry, chat is unavailable right now.';
+        return { text: j.reply || j.error || 'Sorry, chat is unavailable right now.', contact: !!j.needsContact || !j.reply };
       })
-      .catch(function () { return 'Sorry, chat is unavailable right now. Please call us instead.'; })
+      .catch(function () { return { text: 'Sorry, chat is unavailable right now. Please call us instead.', contact: true }; })
       .then(function (x) { clearTimeout(t); return x; });
   }
 
-  // github.io demos: canned answers by keyword, never calls the endpoint.
+  // github.io demos: canned answers, never calls the endpoint.
+  // Order: safety (priority) > the specific item asked about > topic answers.
+  // A named item that isn't in the config gets an honest "not listed" + contact card,
+  // never a different item's answer.
+  var ASK = /\b(how much|price|prices|pricing|cost|costs|charge|rates?|do you \w+|can i (get|order|buy)|is there|are there|any)\b|\$/;
+  var PRICE = /\b(how much|price|prices|pricing|cost|costs|charge|rates?)\b|\$/;
+  var STOP = ('a an the for of is are am be was it its this that these those what whats how much many does do did you your yours u ur i me my we us our to in on at by with and or about tell know want wanted need like would could can get got any some have has had sell make carry offer order buy price prices pricing cost costs charge rate rates please thanks thank hi hello hey there here today now one ones much more less per each just only also really very quick question give much big small large mini kind type sort') .split(' ');
+  function hit(low, k) {
+    var m = new RegExp('(^|[^a-z0-9])(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')' + (k.length < 4 ? 's?($|[^a-z0-9])' : '')).exec(low);
+    return m ? { at: m.index + m[1].length, len: k.length } : null;
+  }
   function demoReply(text) {
-    var low = text.toLowerCase().replace(/[\u2018\u2019]/g, "'"), best = null, score = 0;
-    (cfg.answers || []).forEach(function (qa) {
-      var s = 0;
-      (qa.k || []).forEach(function (k) {
-        if (new RegExp('(^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (k.length < 4 ? '($|[^a-z0-9])' : '')).test(low)) s += k.length > 4 ? 2 : 1;
-      });
-      if (qa.priority && s) s += 100;
-      if (s > score) { score = s; best = qa; }
-    });
-    var reply;
-    if (best && best.priority) reply = best.a;
-    else if (hasLead()) {
+    var low = text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u00e9/g, 'e');
+    var done = function (t, c) { return new Promise(function (res) { setTimeout(function () { res({ text: t, contact: !!c }); }, 450); }); };
+    var pri = (cfg.answers || []).filter(function (qa) { return qa.priority && (qa.k || []).some(function (k) { return hit(low, k); }); })[0];
+    if (pri) return done(pri.a);
+    if (hasLead()) {
       lead.sent = true;
-      reply = (cfg.leadThanks || 'Thanks{name}! On the live site, your details would go straight to the team by email and they would get back to you soon.')
-        .replace('{name}', lead.name ? ', ' + lead.name : '');
-    } else if (INTENT.test(text) && score < 2) reply = cfg.leadAsk || 'Happy to help with that. What is your name and the best phone number or email to reach you?';
-    else if (best) reply = best.a;
-    else if (INTENT.test(text)) reply = cfg.leadAsk || 'Happy to help with that. What is your name and the best phone number or email to reach you?';
-    else reply = cfg.fallback || 'I am not sure about that one. Please call us and we will be glad to help.';
-    return new Promise(function (r) { setTimeout(function () { r(reply); }, 450); });
+      if (card) removeCard();
+      if (talk) talk.hidden = true;
+      return done((cfg.leadThanks || 'Thanks{name}! On the live site, your details would go straight to the team by email.').replace('{name}', lead.name ? ', ' + lead.name : ''));
+    }
+    // 1. Items: every alias hit, then drop hits covered by a longer hit ("fruit tart" beats "tart").
+    var hits = [];
+    (cfg.items || []).forEach(function (it) { (it.k || []).forEach(function (k) { var h = hit(low, k); if (h) hits.push({ it: it, at: h.at, end: h.at + h.len }); }); });
+    hits = hits.filter(function (h) { return !hits.some(function (o) { return o !== h && o.at <= h.at && o.end >= h.end && (o.end - o.at) > (h.end - h.at); }); });
+    var items = [];
+    hits.forEach(function (h) { if (items.indexOf(h.it) === -1) items.push(h.it); });
+    if (items.length) {
+      var wantsPrice = PRICE.test(low), contact = false;
+      var parts = items.slice(0, 3).map(function (it) { if (wantsPrice && it.noPrice) { contact = true; return it.noPrice; } if (it.contact) contact = true; return it.a; });
+      return done(parts.join(' '), contact);
+    }
+    // 2. Topics: generic words count for little, specific nouns for more.
+    var generic = cfg.generic || ['how much', 'price', 'prices', 'cost', 'menu', 'when', 'where', 'call', 'phone', 'contact', 'open', 'today'];
+    var best = null, score = 0, specific = false;
+    (cfg.answers || []).forEach(function (qa) {
+      if (qa.priority) return;
+      var sc = 0, sp = false;
+      (qa.k || []).forEach(function (k) { if (hit(low, k)) { if (generic.indexOf(k) !== -1) sc += 0.5; else { sc += k.length > 4 ? 2 : 1; sp = true; } } });
+      if (sc > score) { score = sc; best = qa; specific = sp; }
+    });
+    // 3. Asked about a thing we have nothing on? Say so, offer the card.
+    var known = [];
+    (cfg.answers || []).concat(cfg.items || []).forEach(function (qa) { (qa.k || []).forEach(function (k) { if (hit(low, k)) known.push(k); }); });
+    var rest = low.replace(/[^a-z0-9' -]/g, ' ').split(/\s+/).filter(function (wd) {
+      return wd.length > 2 && STOP.indexOf(wd) === -1 && (cfg.stop || []).indexOf(wd) === -1 && !known.some(function (k) { return k.indexOf(wd) !== -1 || wd.indexOf(k) === 0; });
+    });
+    if (INTENT.test(text) && score < 2) return done(cfg.leadAsk || 'Happy to help with that. Leave your name and a phone number or email below.', true);
+    if (ASK.test(low) && !specific && rest.length) {
+      return done((cfg.noItem || 'I don\'t see "{thing}" on this site, so I can\'t answer that. Leave your details below and someone will get back to you.').replace('{thing}', rest.slice(0, 3).join(' ')), true);
+    }
+    if (best) return done(best.a, best.contact);
+    return done(cfg.fallback || 'I\'m not sure about that one. Leave your details below and someone will get back to you.', true);
   }
 })();
