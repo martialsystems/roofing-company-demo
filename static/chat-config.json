@@ -26,7 +26,11 @@
     "weekend",
     "when"
    ],
-   "a": "The office is open Mon to Fri 7 AM to 6 PM and Sat 8 AM to noon, closed Sunday. The storm line at (316) 555-0176 is answered 24/7."
+   "a": "The office is open Mon to Fri 7 AM to 6 PM and Sat 8 AM to noon, closed Sunday. The storm line at (316) 555-0176 is answered 24/7.",
+   "n": {
+    "q": "Want to schedule a free inspection?",
+    "c": true
+   }
   },
   {
    "k": [
@@ -36,7 +40,11 @@
     "expensive",
     "per square"
    ],
-   "a": "The only price on the site is in the demo FAQ: a typical 1,800 sq ft ranch home roof runs $11,000 to $16,000. Repairs and gutters aren't priced; a free inspection gets you a written, itemized estimate. See [the FAQ](./#faq)."
+   "a": "The only price on the site is in the demo FAQ: a typical 1,800 sq ft ranch home roof runs $11,000 to $16,000. Repairs and gutters aren't priced; a free inspection gets you a written, itemized estimate. See [the FAQ](./#faq).",
+   "n": {
+    "q": "Want to schedule a free inspection for a written estimate?",
+    "c": true
+   }
   },
   {
    "k": [
@@ -47,21 +55,32 @@
     "claim",
     "adjuster"
    ],
-   "a": "Storm and hail damage: dated photos, emergency tarping, and we meet your adjuster on the roof. The claim stays yours; we never ask you to sign it over. See [the storm damage page](storm-damage.html)."
+   "a": "Storm and hail damage: dated photos, emergency tarping, and we meet your adjuster on the roof. The claim stays yours; we never ask you to sign it over. See [the storm damage page](storm-damage.html).",
+   "n": {
+    "q": "Want a free storm damage inspection?",
+    "c": true
+   }
   },
   {
    "k": [
     "look at",
     "free"
    ],
-   "a": "Inspections are free. You get photos of everything we find and an honest read on how many years the roof has left. Want to schedule one?"
+   "a": "Inspections are free. You get photos of everything we find and an honest read on how many years the roof has left. Want to schedule one?",
+   "n": {
+    "c": true
+   }
   },
   {
    "k": [
     "how long",
     "one day"
    ],
-   "a": "Most homes take one day; larger or steeper roofs may take two. We won't tear off a roof if rain is in the forecast."
+   "a": "Most homes take one day; larger or steeper roofs may take two. We won't tear off a roof if rain is in the forecast.",
+   "n": {
+    "q": "Want a written estimate first?",
+    "c": true
+   }
   },
   {
    "k": [
@@ -71,7 +90,11 @@
     "license",
     "subcontract"
    ],
-   "a": "Family-owned since 1998, state-registered and fully insured, with a 10-year written workmanship warranty (the shingle maker covers materials). Our crew are our own employees, not subcontractors."
+   "a": "Family-owned since 1998, state-registered and fully insured, with a 10-year written workmanship warranty (the shingle maker covers materials). Our crew are our own employees, not subcontractors.",
+   "n": {
+    "q": "Want to schedule a free inspection?",
+    "c": true
+   }
   },
   {
    "k": [
@@ -83,7 +106,11 @@
     "address",
     "location"
    ],
-   "a": "We work within about 40 miles of Holloway Bend, Kansas, and we travel farther for larger jobs. The office is at 1410 Elevator Road. See [service area](./#area)."
+   "a": "We work within about 40 miles of Holloway Bend, Kansas, and we travel farther for larger jobs. The office is at 1410 Elevator Road. See [service area](./#area).",
+   "n": {
+    "q": "Want a free inspection at your home?",
+    "c": true
+   }
   },
   {
    "k": [
@@ -101,7 +128,11 @@
     "during the install",
     "pets"
    ],
-   "a": "You don't need to be home during the install, but we need access to an outdoor outlet and the driveway. Pets are happier inside."
+   "a": "You don't need to be home during the install, but we need access to an outdoor outlet and the driveway. Pets are happier inside.",
+   "n": {
+    "q": "Want to schedule a free inspection?",
+    "c": true
+   }
   },
   {
    "k": [

@@ -16,6 +16,7 @@
   var side = cfg.position === 'left' ? 'left' : 'right';
   var low = cfg.bottomNarrow || cfg.bottom;
   var clearProp = '--' + P + '-bottom-narrow';
+  var topProp = '--' + P + '-top';
   var mq = w.matchMedia('(max-width:' + cfg.narrow + ')');
   // Lift the button (and panel) above a site's own fixed bottom bar on narrow screens.
   // --mws-chat-bottom-narrow is set from the measured bar height when one is present.
@@ -32,6 +33,7 @@
         var el = stack[j];
         if (!el || el === btn || el === d.body || el === d.documentElement) continue;
         if (el.classList && (el.classList.contains(P) || el.classList.contains(P + '-btn'))) continue;
+        if (el.closest && el.closest('.mws-dock')) continue;
         if (panel && (el === panel || panel.contains(el))) continue;
         var cs = w.getComputedStyle(el);
         if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -45,11 +47,33 @@
     }
     return max;
   }
+  // Slim fixed or sticky bar along the top (a "sample site" strip): the open panel stays below it.
+  function topClearance() {
+    if (!d.body) return 0;
+    var vw = w.innerWidth, max = 0, xs = [vw * 0.25, vw * 0.5, vw * 0.75];
+    for (var i = 0; i < xs.length; i++) {
+      var stack = d.elementsFromPoint(xs[i], 2);
+      for (var j = 0; j < stack.length; j++) {
+        var el = stack[j];
+        if (!el || el === d.body || el === d.documentElement || el === btn) continue;
+        if (el.classList && el.classList.contains(P)) continue;
+        if (el.closest && el.closest('.mws-dock')) continue;
+        var cs = w.getComputedStyle(el);
+        if ((cs.position !== 'fixed' && cs.position !== 'sticky') || cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var r = el.getBoundingClientRect();
+        if (r.width < vw * 0.45 || r.height > 48 || r.top > 2 || r.bottom <= 2) continue;
+        if (r.bottom > max) max = r.bottom;
+      }
+    }
+    return max;
+  }
   var clearT;
   function applyClearance() {
     var bar = barClearance();
     if (bar) d.documentElement.style.setProperty(clearProp, (Math.round(bar) + 16) + 'px');
     else d.documentElement.style.removeProperty(clearProp);
+    var top = topClearance();
+    d.documentElement.style.setProperty(topProp, Math.max(Math.round(top) + 8, demo && !top ? 48 : 0, 8) + 'px');
   }
   function scheduleClear() {
     if (clearT) return;
@@ -81,7 +105,13 @@
   btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg>';
   btn.addEventListener('click', toggle, { once: false });
   (d.body ? Promise.resolve() : new Promise(function (r) { d.addEventListener('DOMContentLoaded', r); }))
-    .then(function () { d.body.appendChild(btn); watchClearance(); });
+    .then(function () {
+      // A page can ship a static contact dock (links work without JS). Its Chat button replaces the floating one.
+      var dockChat = d.querySelector('.mws-dock-chat');
+      if (dockChat) { btn = dockChat; btn.hidden = false; btn.addEventListener('click', toggle); }
+      else d.body.appendChild(btn);
+      watchClearance();
+    });
 
   var panel, log, input, form, sendBtn, opened = false, busy = false, built = null;
   var history = [], lead = { sent: false, name: '', phone: '', email: '' };
@@ -90,6 +120,7 @@
   function toggle() { opened ? close() : open(); }
 
   function open() {
+    applyClearance();
     (built || (built = build())).then(function () {
       opened = true;
       panel.hidden = false;
@@ -120,20 +151,32 @@
       var s = d.createElement('style');
       s.id = P + '-css';
       s.textContent = [
-        lift('', ' + 68px'),
-        c + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(700px,88vh,calc(100vh - 100px));height:min(700px,88dvh,calc(100dvh - 100px));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
+        lift('', ' + 64px'),
+        c + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(700px,88vh,calc(100vh - ' + cfg.bottom + ' - 64px - var(' + topProp + ',8px)));height:min(700px,88dvh,calc(100dvh - ' + cfg.bottom + ' - 64px - var(' + topProp + ',8px)));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
         c + '[hidden],' + c + ' [hidden]{display:none!important}',
         '@keyframes ' + P + '-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
         '@media (prefers-reduced-motion:reduce){' + c + '{animation:none}}',
         c + ' *{box-sizing:border-box}',
         c + '-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:' + a + ';color:#fff}',
-        c + '-head h2{margin:0;font-size:16px;font-weight:600;flex:1;color:#fff;font-family:inherit}',
+        c + '-ht{flex:1;min-width:0}',
+        c + '-head h2{margin:0;font-size:16px;line-height:1.3;font-weight:600;color:#fff;font-family:inherit}',
+        c + '-sub{margin:1px 0 0;font-size:12px;line-height:1.3;color:#fff}',
         c + '-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -8px -8px 0;cursor:pointer;border-radius:8px}',
         c + '-x:focus-visible,' + c + '-send:focus-visible,' + c + '-link:focus-visible{outline:3px solid #1b1b1b;outline-offset:2px}',
         c + '-note{margin:0;padding:6px 14px;font-size:13px;background:#f3f3f3;color:#3d3d3d;border-bottom:1px solid #e2e2e2}',
         c + '-body{flex:1;overflow-y:auto;padding:12px 14px;overscroll-behavior:contain}',
         c + '-log{display:flex;flex-direction:column;gap:8px}',
-        c + '-m{max-width:92%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}',
+        c + '-m{max-width:92%;padding:7px 12px;font-size:15px;line-height:1.4;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}',
+        c + '-m{display:flow-root}',
+        c + '-t{float:right;margin:3px 0 -3px 10px;font-size:11px;line-height:1.5;color:#595959}',
+        c + '-me .' + P + '-t{color:#fff}',
+        c + '-typing{align-self:flex-start;display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:12px 12px 12px 4px;background:#f0f0f0;color:#3d3d3d;font-size:14px}',
+        c + '-dots{display:inline-flex;gap:4px}',
+        c + '-dots i{width:6px;height:6px;border-radius:50%;background:#595959;animation:' + P + '-b 1.2s infinite ease-in-out both}',
+        c + '-dots i:nth-child(2){animation-delay:.2s}',
+        c + '-dots i:nth-child(3){animation-delay:.4s}',
+        '@keyframes ' + P + '-b{0%,80%,100%{opacity:.25}40%{opacity:1}}',
+        '@media (prefers-reduced-motion:reduce){' + c + '-dots i{animation:none;opacity:.7}}',
         c + '-bot{align-self:flex-start;background:#f0f0f0;color:#1b1b1b;border-bottom-left-radius:4px}',
         c + '-a{color:inherit;text-decoration:underline;font-weight:600}',
         c + '-a:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}',
@@ -162,7 +205,7 @@
         c + '-send{font:inherit;font-weight:600;padding:0 16px;min-height:44px;border:0;border-radius:10px;background:' + a + ';color:#fff;cursor:pointer}',
         c + '-send[disabled]{opacity:.6;cursor:default}',
         c + '-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:calc(var(' + clearProp + ',' + low + ') + env(safe-area-inset-bottom,0px))!important;width:100vw;height:calc(100vh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px) - 12px);height:calc(100dvh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px) - 12px);border-radius:14px 14px 0 0}}',
+        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:calc(var(' + clearProp + ',' + low + ') + env(safe-area-inset-bottom,0px))!important;width:100vw;height:calc(100vh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - var(' + topProp + ',12px));height:calc(100dvh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - var(' + topProp + ',12px));border-radius:14px 14px 0 0}}',
         '@media print{' + c + '{display:none}}'
       ].join('');
       d.head.appendChild(s);
@@ -175,9 +218,9 @@
       panel.setAttribute('aria-modal', 'true');
       panel.setAttribute('aria-labelledby', P + '-title');
       panel.innerHTML =
-        '<div class="' + P + '-head"><h2 id="' + P + '-title"></h2>' +
+        '<div class="' + P + '-head"><div class="' + P + '-ht"><h2 id="' + P + '-title"></h2>' +
+        (demo ? '<p class="' + P + '-sub">Demo: sample replies, nothing is sent.</p>' : '') + '</div>' +
         '<button type="button" class="' + P + '-x" aria-label="Close chat">&times;</button></div>' +
-        (demo ? '<p class="' + P + '-note">Demo: sample replies, nothing is sent.</p>' : '') +
         (cfg.notice ? '<p class="' + P + '-note ' + P + '-notice"></p>' : '') +
         '<div class="' + P + '-body" role="region" aria-label="Conversation" tabindex="0">' +
         '<div class="' + P + '-log" role="log" aria-live="polite" aria-relevant="additions"></div></div>' +
@@ -185,7 +228,9 @@
         '<form class="' + P + '-form"><label class="' + P + '-sr" for="' + P + '-in">Type your message</label>' +
         '<input id="' + P + '-in" type="text" autocomplete="off" maxlength="500" placeholder="Type a question">' +
         '<button type="submit" class="' + P + '-send">Send</button></form>';
-      panel.querySelector('h2').textContent = 'Chat with ' + cfg.business;
+      var h2 = panel.querySelector('h2');
+      h2.innerHTML = '<span class="' + P + '-sr">Chat with </span>';
+      h2.appendChild(d.createTextNode(cfg.business));
       if (cfg.notice) panel.querySelector('.' + P + '-notice').textContent = cfg.notice;
       body = panel.querySelector('.' + P + '-body');
       log = panel.querySelector('.' + P + '-log');
@@ -220,6 +265,10 @@
     p.className = P + '-m ' + P + '-' + who;
     if (who === 'me') { var sr = d.createElement('span'); sr.className = P + '-sr'; sr.textContent = 'You: '; p.appendChild(sr); }
     if (who === 'bot') linkify(p, text); else p.appendChild(d.createTextNode(text));
+    var now = new Date(), tm = d.createElement('time');
+    tm.className = P + '-t'; tm.setAttribute('aria-hidden', 'true'); tm.dateTime = now.toISOString();
+    tm.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    p.appendChild(tm);
     log.appendChild(p);
     scroll();
   }
@@ -237,6 +286,17 @@
     p.appendChild(d.createTextNode(text.slice(last)));
   }
   function scroll() { body.scrollTop = body.scrollHeight; }
+  // "Assistant is typing" row while a reply is on its way. Not a message, so it never lands in the history.
+  var typingEl = null;
+  function typing(on) {
+    if (!on) { if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; return; }
+    if (typingEl) return;
+    typingEl = d.createElement('p');
+    typingEl.className = P + '-typing';
+    typingEl.innerHTML = '<span class="' + P + '-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Assistant is typing</span>';
+    log.appendChild(typingEl);
+    scroll();
+  }
 
   function onSubmit(e) {
     e.preventDefault();
@@ -247,7 +307,9 @@
     history.push({ role: 'user', content: text });
     sniff(text);
     busy = true; sendBtn.disabled = true;
+    typing(true);
     (demo ? demoReply(text) : liveReply()).then(function (r) {
+      typing(false);
       history.push({ role: 'assistant', content: r.text });
       add('bot', r.text);
       busy = false; sendBtn.disabled = false;
@@ -414,9 +476,26 @@
     if (words.some(function (wd) { return wd.length < 3 || STOP.indexOf(wd) !== -1 || (cfg.stop || []).indexOf(wd) !== -1 || known.some(function (k) { return k.indexOf(wd) !== -1 || wd.indexOf(k) === 0; }); })) return '';
     return t;
   }
+  var YES = /^\s*(?:yes|yeah|yep|yup|sure|ok|okay|please|yes please|sure thing|sounds good|that works|let'?s do it|do it)\b[\s.!]*(?:please)?[\s.!]*$/;
+  var NO = /^\s*(?:no|nope|nah|not now|no thanks|no thank you|maybe later|not right now|i'?m good|im good)\b[\s.!]*$/;
+  var pending = null, lastQ = '';
   function demoReply(text) {
     var low = text.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\u00e9/g, 'e');
-    var done = function (t, c) { return new Promise(function (res) { setTimeout(function () { res({ text: t, contact: !!c }); }, 450); }); };
+    // Pending next-step question (offered at the end of the last answer): a bare yes/no answers it.
+    var asked = pending; pending = null;
+    // n = { q: short follow-up question (optional), y: reply to "yes", c: "yes" opens the contact card }.
+    // The question is appended only to answers that do not already ask for contact.
+    var done = function (t, c, n) {
+      var q = '';
+      if (n && !c) {
+        if (/\?\s*$/.test(t)) pending = n;
+        else if (n.q && n.q !== lastQ) { t += '\n' + n.q; q = n.q; pending = n; }
+      }
+      lastQ = q;
+      return new Promise(function (res) { setTimeout(function () { res({ text: t, contact: !!c }); }, 450 + Math.min(t.length * 4, 500)); });
+    };
+    if (asked && (asked.y || asked.c) && YES.test(low)) return done(asked.c ? (cfg.leadAsk || 'Happy to help with that. Leave your name and a phone number or email below.') : asked.y, !!asked.c);
+    if (asked && NO.test(low)) return done(cfg.noThanks || 'No problem. Ask me anything else about ' + cfg.business + '.');
     var pri = (cfg.answers || []).filter(function (qa) { return qa.priority && (qa.k || []).some(function (k) { return hit(low, k); }); })[0];
     if (pri) return done(pri.a);
     if (hasLead()) {
@@ -434,7 +513,7 @@
     if (items.length) {
       var wantsPrice = PRICE.test(low), contact = false;
       var parts = items.slice(0, 3).map(function (it) { if (wantsPrice && it.noPrice) { contact = true; return it.noPrice; } if (it.contact) contact = true; return it.a; });
-      return done(parts.join(' '), contact);
+      return done(parts.join(' '), contact, items.length === 1 ? (items[0].n || cfg.itemNext) : null);
     }
     // 2. Topics: generic words count for little, specific nouns for more.
     var generic = cfg.generic || ['how much', 'price', 'prices', 'cost', 'menu', 'when', 'where', 'call', 'phone', 'contact', 'open', 'today'];
@@ -457,7 +536,7 @@
       return done(thing ? (cfg.noItem || 'I don\'t see "{thing}" on this site. Leave your details below and the team can answer it.').replace('{thing}', thing)
         : (cfg.noItemGeneric || 'I don\'t see that on this site, but the team can answer it. Leave your details below.'), true);
     }
-    if (best) return done(best.a, best.contact);
+    if (best) return done(best.a, best.contact, best.n);
     return done(cfg.fallback || 'I\'m not sure about that one. Leave your details below and someone will get back to you.', true);
   }
 })();
