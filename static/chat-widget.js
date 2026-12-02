@@ -121,12 +121,12 @@
       s.id = P + '-css';
       s.textContent = [
         lift('', ' + 68px'),
-        c + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
+        c + '{position:fixed;' + side + ':16px;z-index:2147483001;width:min(370px,calc(100vw - 32px));height:min(680px,85vh,calc(100vh - 100px));height:min(680px,85dvh,calc(100dvh - 100px));display:flex;flex-direction:column;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;animation:' + P + '-in .18s ease-out}',
         c + '[hidden],' + c + ' [hidden]{display:none!important}',
         '@keyframes ' + P + '-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
         '@media (prefers-reduced-motion:reduce){' + c + '{animation:none}}',
         c + ' *{box-sizing:border-box}',
-        c + '-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:' + a + ';color:#fff}',
+        c + '-head{display:flex;align-items:center;gap:8px;padding:10px 14px;background:' + a + ';color:#fff}',
         c + '-head h2{margin:0;font-size:16px;font-weight:600;flex:1;color:#fff;font-family:inherit}',
         c + '-x{background:transparent;border:0;color:#fff;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -8px -8px 0;cursor:pointer;border-radius:8px}',
         c + '-x:focus-visible,' + c + '-send:focus-visible,' + c + '-link:focus-visible{outline:3px solid #1b1b1b;outline-offset:2px}',
@@ -138,19 +138,23 @@
         c + '-a{color:inherit;text-decoration:underline;font-weight:600}',
         c + '-a:focus-visible{outline:2px solid #1b1b1b;outline-offset:2px}',
         c + '-me{align-self:flex-end;background:' + a + ';color:#fff;border-bottom-right-radius:4px}',
-        c + '-card{margin:10px 0 2px;padding:12px;border:1px solid #c9c9c9;border-radius:12px;background:#fafafa}',
-        c + '-card h3{margin:0 0 4px;font-size:15px;font-family:inherit;color:#1b1b1b}',
-        c + '-card p{margin:0 0 8px;font-size:14px;color:#3d3d3d}',
-        c + '-card label{display:block;font-size:14px;font-weight:600;margin:8px 0 3px;color:#1b1b1b}',
+        c + '-card{display:block;gap:0;margin:8px 0 2px;padding:8px 10px 10px;border:1px solid #c9c9c9;border-radius:12px;background:#fafafa}',
+        c + '-card h3{margin:0 0 1px;padding:1px 2px;font-size:15px;line-height:1.25;font-family:inherit;color:#1b1b1b}',
+        c + '-card p{margin:0 0 4px;font-size:13px;line-height:1.3;color:#3d3d3d}',
+        c + '-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}',
+        c + '-grid>div{min-width:0}',
+        c + '-grid>.' + P + '-wide{grid-column:1/-1}',
+        c + '-card label{display:block;font-size:13px;font-weight:600;line-height:1.25;margin:5px 0 2px;color:#1b1b1b}',
         c + '-card label span{font-weight:400;color:#4a4a4a}',
-        c + '-card input,' + c + '-card textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #767676;border-radius:8px;color:#1b1b1b;background:#fff}',
-        c + '-card textarea{min-height:60px;resize:vertical}',
+        c + '-card input,' + c + '-card textarea{display:block;margin:0;max-width:100%;width:100%;font:inherit;font-size:16px;line-height:1.25;height:36px;min-height:0;padding:5px 9px;border:1px solid #767676;border-radius:8px;color:#1b1b1b;background:#fff;box-shadow:none}',
+        c + '-card textarea{height:36px;min-height:36px;max-height:120px;resize:vertical}',
         c + '-card [aria-invalid="true"]{border-color:#b00020;border-width:2px}',
         c + '-card input:focus,' + c + '-card textarea:focus,' + c + '-form input:focus{outline:2px solid ' + a + ';outline-offset:1px}',
-        c + '-hint{display:block;font-size:13px;color:#4a4a4a;margin-top:2px}',
-        c + '-err{color:#b00020!important;font-weight:600;font-size:14px!important;margin:8px 0 0!important}',
-        c + '-consent{font-size:13px!important;margin:10px 0!important}',
-        c + '-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}',
+        c + '-hint{display:block;font-size:12px;line-height:1.3;color:#4a4a4a;margin-top:2px}',
+        c + '-err{color:#b00020!important;font-weight:600;font-size:13px!important;margin:6px 0 0!important}',
+        c + '-consent{font-size:12px!important;line-height:1.3!important;margin:4px 0 0!important}',
+        c + '-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}',
+        c + '-row .' + P + '-send{min-height:40px}',
         c + '-link{background:none;border:0;padding:6px 2px;min-height:32px;font:inherit;font-size:14px;color:#1b1b1b;text-decoration:underline;cursor:pointer}',
         c + '-talk{padding:2px 12px;border-top:1px solid #e2e2e2;text-align:right}',
         c + '-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e2e2;margin:0}',
@@ -158,7 +162,7 @@
         c + '-send{font:inherit;font-weight:600;padding:0 16px;min-height:44px;border:0;border-radius:10px;background:' + a + ';color:#fff;cursor:pointer}',
         c + '-send[disabled]{opacity:.6;cursor:default}',
         c + '-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
-        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:var(' + clearProp + ',' + low + ')!important;width:100vw;height:min(88vh,calc(100vh - var(' + clearProp + ',' + low + ')));height:min(88vh,calc(100dvh - var(' + clearProp + ',' + low + ')));border-radius:14px 14px 0 0}}',
+        '@media (max-width:480px){' + c + '{' + side + ':0;bottom:calc(var(' + clearProp + ',' + low + ') + env(safe-area-inset-bottom,0px))!important;width:100vw;height:calc(100vh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px) - 12px);height:calc(100dvh - var(' + clearProp + ',' + low + ') - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px) - 12px);border-radius:14px 14px 0 0}}',
         '@media print{' + c + '{display:none}}'
       ].join('');
       d.head.appendChild(s);
@@ -258,7 +262,7 @@
   }
   function showCard(manual) {
     if (lead.sent && !manual) return;
-    if (card) { card.querySelector('input').focus(); scroll(); return; }
+    if (card) { card.querySelector('input').focus({ preventScroll: true }); revealCard(manual); return; }
     var phoneOnly = !!cfg.phoneOnly;
     card = d.createElement('form');
     card.className = P + '-card';
@@ -266,16 +270,16 @@
     card.noValidate = true;
     card.innerHTML =
       '<h3 id="' + P + '-c-title" tabindex="-1"></h3><p class="' + P + '-c-intro"></p>' +
-      field('name', 'Name', 'text', 'autocomplete="name" maxlength="80" required aria-required="true"') +
-      field('phone', 'Phone' + (phoneOnly ? '' : ' <span>(or email)</span>'), 'tel', 'autocomplete="tel" maxlength="25"' + (phoneOnly ? ' required aria-required="true"' : '')) +
-      (phoneOnly ? '' : field('email', 'Email <span>(or phone)</span>', 'email', 'autocomplete="email" maxlength="120"')) +
-      '<label for="' + P + '-c-note"><b class="' + P + '-c-notelabel"></b> <span>(optional)</span></label>' +
-      '<textarea id="' + P + '-c-note" name="note" maxlength="300" aria-describedby="' + P + '-c-hint"></textarea>' +
-      '<span class="' + P + '-hint" id="' + P + '-c-hint"></span>' +
+      '<div class="' + P + '-grid"><div>' + field('name', 'Name', 'text', 'autocomplete="name" maxlength="80" required aria-required="true"') + '</div>' +
+      '<div>' + field('phone', 'Phone' + (phoneOnly ? '' : ' <span>(or email)</span>'), 'tel', 'autocomplete="tel" maxlength="25"' + (phoneOnly ? ' required aria-required="true"' : '')) + '</div>' +
+      (phoneOnly ? '' : '<div class="' + P + '-wide">' + field('email', 'Email <span>(or phone)</span>', 'email', 'autocomplete="email" maxlength="120"') + '</div>') +
+      '<div class="' + P + '-wide"><label for="' + P + '-c-note"><b class="' + P + '-c-notelabel"></b> <span>(optional)</span></label>' +
+      '<textarea id="' + P + '-c-note" name="note" maxlength="300" rows="2" aria-describedby="' + P + '-c-hint"></textarea>' +
+      '<span class="' + P + '-hint" id="' + P + '-c-hint"></span></div></div>' +
       '<p class="' + P + '-err" id="' + P + '-c-err" role="alert"></p>' +
-      '<p class="' + P + '-consent"></p>' +
       '<div class="' + P + '-row"><button type="submit" class="' + P + '-send">Send</button>' +
-      '<button type="button" class="' + P + '-link ' + P + '-c-later">Not now</button></div>';
+      '<button type="button" class="' + P + '-link ' + P + '-c-later">Not now</button></div>' +
+      '<p class="' + P + '-consent"></p>';
     card.querySelector('h3').textContent = cfg.contactTitle || 'Leave your details';
     card.querySelector('.' + P + '-c-intro').textContent = cfg.contactIntro || ('Someone from ' + cfg.business + ' will get back to you.');
     card.querySelector('.' + P + '-c-notelabel').textContent = cfg.noteLabel || 'Short note';
@@ -325,11 +329,20 @@
         input.focus();
       });
     });
+    talk.hidden = true;
     body.appendChild(card);
-    scroll();
-    card.querySelector('h3').focus();
+    revealCard(manual);
+    card.querySelector('h3').focus({ preventScroll: true });
   }
-  function removeCard() { if (card) { card.parentNode.removeChild(card); card = null; } }
+  // Card sits in the message flow, below the reply that triggered it. Scroll to the bottom so the whole
+  // card shows, but never past the top of that reply: it stays fully visible above the card.
+  function revealCard(manual) {
+    var bots = log.querySelectorAll('.' + P + '-bot'), bot = bots[bots.length - 1];
+    var max = body.scrollHeight - body.clientHeight, to = max;
+    if (!manual && bot) to = Math.min(max, body.scrollTop + bot.getBoundingClientRect().top - body.getBoundingClientRect().top - 8);
+    body.scrollTop = Math.max(0, to);
+  }
+  function removeCard() { if (card) { card.parentNode.removeChild(card); card = null; } talk.hidden = lead.sent; }
 
   function postLead(v) {
     return fetch(cfg.endpoint, {
