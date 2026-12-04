@@ -2,7 +2,7 @@
 <div class="cols">
 <div><h2>{{ biz.name }}</h2><p>Office and yard:<br>{{ biz.address.street }}<br>{{ biz.address.city }}, {{ biz.address.state }} {{ biz.address.zip }}</p><p>Phone <a href="{{ tel }}">{{ biz.phone }}</a><br>Email <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></p></div>
 <div><h2>Office hours</h2>{% include "_hours.html" %}{% if biz.hours_note %}<p>{{ biz.hours_note }}</p>{% endif %}</div>
-<div><h2>Services</h2><ul>{% for s in services %}<li><a href="{{ s.page or (B ~ '#' ~ s.id) }}">{{ s.title }}</a></li>{% endfor %}<li><a href="estimate.html">Free estimate</a></li></ul></div>
+<div class="ft-svc"><h2>Services</h2>{% set ft_svc = services + [{"title": "Free estimate", "page": "estimate.html"}] %}{% set mid = (ft_svc|length + 1) // 2 %}<div class="ft-svc-cols"><ul>{% for s in ft_svc[:mid] %}<li><a href="{{ s.page or (B ~ '#' ~ s.id) }}">{{ s.title }}</a></li>{% endfor %}</ul><ul>{% for s in ft_svc[mid:] %}<li><a href="{{ s.page or (B ~ '#' ~ s.id) }}">{{ s.title }}</a></li>{% endfor %}</ul></div></div>
 </div>
 <div class="fine">{% if site.demo %}<p>This is a demo website for a fictional company. Thornbury Roofing Co., Holloway Bend, the address, phone numbers, email, reviews, prices and warranty terms are made up. Photos were generated for this demo and show no real crew or customer.</p><p><a href="privacy.html">Privacy</a> · Concept site by <a href="https://martialwebstudios.com/">Martial Web Studios</a>.</p>{% else %}<p>© {{ year }} {{ biz.name }} · <a href="privacy.html">Privacy</a> · Site by <a href="https://martialwebstudios.com/">Martial Web Studios</a>.</p>{% endif %}</div>
 </div></footer>
